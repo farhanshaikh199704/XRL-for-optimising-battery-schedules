@@ -1,0 +1,2 @@
+model,period,steps,total_reward_eur,reward_per_hour_eur
+SAC_baseline_21d,2025-H1,4344,22922.690091,5.27686235980663
