@@ -1,0 +1,2 @@
+model,period,steps,total_reward_eur,reward_per_hour_eur
+SAC_TFT_classifier_reduced_103d,2025-H1,4344,23480.368256,5.405241311233886

@@ -1,0 +1,4 @@
+model,period,steps,total_reward,reward_per_hour
+DQN_TFT_117d,Alberta 2022,8760,1709.111817,0.19510408869863013
+DQN_TFT_classifier_119d,Alberta 2022,8760,-11660.637704,-1.3311230255707764
+DQN_baseline_21d,Alberta 2022,8760,-28135.140615,-3.2117740428082193

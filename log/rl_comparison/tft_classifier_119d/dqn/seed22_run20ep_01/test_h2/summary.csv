@@ -1,0 +1,2 @@
+model,period,steps,total_reward_eur,reward_per_hour_eur
+DQN_TFT_classifier_119d,2025-H2,4416,12169.39263,2.7557501426630435

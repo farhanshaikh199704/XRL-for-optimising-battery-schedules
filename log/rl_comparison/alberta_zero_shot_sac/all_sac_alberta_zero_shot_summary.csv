@@ -1,0 +1,2 @@
+model,period,steps,total_reward,reward_per_hour,derived_market_features,imputed_market_features,tft_imputed,classifier_imputed
+SAC_baseline_21d,Alberta-2022,8760,13348.193931,1.523766430479452,11,9,False,False
