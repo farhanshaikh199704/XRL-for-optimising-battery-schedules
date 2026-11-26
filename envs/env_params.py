@@ -76,6 +76,17 @@ GERMAN_DATA = os.path.join(
     'german_epex_dam_idm_2022_2025.csv'
 )
 
+# RL baseline data used in Demo5. Keep the original German market file above
+# for TFT preparation/forecasting and TFT-conditioned experiments.
+RL_TRAIN_DATA = os.path.join(
+    src_dir, 'data', 'rl_classifier_augmented',
+    'rl_train_classifier_augmented.csv'
+)
+RL_VALIDATION_DATA = os.path.join(
+    src_dir, 'data', 'rl_classifier_augmented',
+    'rl_validation_2025H1_classifier_augmented.csv'
+)
+
 TFT_CKPT = os.path.join(
     src_dir, 'forecasters', 'trained_models', 'tft_24h',
     'tft_best.ckpt'
@@ -87,7 +98,7 @@ TFT_CKPT = os.path.join(
 # State: 21 dims
 de_bat_baseline = {
     'env_name':          'de_bat_baseline',
-    'data_file':         GERMAN_DATA,
+    'data_file':         RL_TRAIN_DATA,
     'state_vars':        GERMAN_STATE_VARS,
     'grid':              dict(demand_profile=None),
     'storage':           dict(**GERMAN_BATTERY),
