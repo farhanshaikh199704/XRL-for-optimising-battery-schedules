@@ -1,0 +1,21 @@
+{
+  "model": "CEM_MPC_TFT_p50",
+  "period": "H1_2025",
+  "split": "validation",
+  "steps": 4344,
+  "total_reward_eur": 16114.48454355559,
+  "reward_per_hour_eur": 3.7095958894004584,
+  "total_abs_action": 1800.5183295763345,
+  "mean_abs_action": 0.4144839616888431,
+  "population_size": 40,
+  "iterations": 20,
+  "final_population_evaluated": true,
+  "elite_fraction": 0.1,
+  "elite_count": 4,
+  "smoothing": 0.7,
+  "horizon_hours": 24,
+  "candidate_evaluations_per_hour": 840,
+  "seed": 22,
+  "elapsed_minutes": 150.83883910973867,
+  "forecast_alignment": "Demo4 H1 timestamp-hour aligned P50"
+}

@@ -1,0 +1,9 @@
+{
+  "condition": "DQN baseline (21D)",
+  "runs": 5,
+  "mean_test_reward": 4769.5881322000005,
+  "sample_std_test_reward": 3064.708804791158,
+  "median_test_reward": 6457.665203,
+  "min_test_reward": 411.16531,
+  "max_test_reward": 7642.032832
+}

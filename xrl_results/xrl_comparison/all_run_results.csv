@@ -1,0 +1,11 @@
+experiment,algorithm,run,split,checkpoint_type,observation_dimension,steps,total_reward,mean_step_reward,negative_reward_steps,positive_reward_steps
+ppo_baseline,ppo,run_0,test,best_model.zip,21,4416,1630.9583578109741,0.3693293382724126,9,12
+ppo_baseline,ppo,run_1,test,best_model.zip,21,4416,1399.1065427064896,0.31682666275056376,8,10
+ppo_baseline,ppo,run_2,test,best_model.zip,21,4416,164.15254974365234,0.03717222593832707,0,3
+ppo_baseline,ppo,run_3,test,best_model.zip,21,4416,-352.67803087830544,-0.07986368452860178,6,5
+ppo_baseline,ppo,run_4,test,best_model.zip,21,4416,443.4601593017578,0.10042123172594153,7,9
+ppo_tft,ppo,run_0,test,best_model.zip,117,4416,153.47141456604004,0.03475349061730979,0,4
+ppo_tft,ppo,run_1,test,best_model.zip,117,4416,1767.258915245533,0.4001945007349486,23,22
+ppo_tft,ppo,run_2,test,best_model.zip,117,4416,697.6018085479736,0.1579714240371317,6,5
+ppo_tft,ppo,run_3,test,best_model.zip,117,4416,229.06771850585938,0.05187221886455149,0,1
+ppo_tft,ppo,run_4,test,best_model.zip,117,4416,228.81017973588314,0.051813899396712666,2,1

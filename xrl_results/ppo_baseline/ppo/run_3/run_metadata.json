@@ -1,0 +1,33 @@
+{
+  "algorithm": "ppo",
+  "run": "run_3",
+  "checkpoint": "C:\\Users\\farhan.shaikh\\Documents\\XRL-for-battery-optimisation_vF\\log\\de_bat_ppo\\ppo\\run\\ppo_baseline_tuned_epochs10_v1\\run_3\\best_model.zip",
+  "normalization": "C:\\Users\\farhan.shaikh\\Documents\\XRL-for-battery-optimisation_vF\\log\\de_bat_ppo\\ppo\\run\\ppo_baseline_tuned_epochs10_v1\\run_3\\vecnormalize_best.pkl",
+  "checkpoint_type": "best_model.zip",
+  "split": "test",
+  "observation_dimension": 21,
+  "feature_names": [
+    "soc",
+    "DAM_t1",
+    "DAM_t2",
+    "DAM_t3",
+    "DAM_t4",
+    "DAM_t5",
+    "AvgNeighbour_t1",
+    "IDM_t1",
+    "IDM_t24",
+    "DAM_IDM_spread_t1",
+    "Wind_offshore_t1",
+    "Wind_onshore_t1",
+    "Solar_t1",
+    "Net_load_t1",
+    "Residual_load_t1",
+    "sin_hour",
+    "cos_hour",
+    "sin_weekday",
+    "cos_weekday",
+    "sin_month",
+    "cos_month"
+  ],
+  "deterministic": true
+}

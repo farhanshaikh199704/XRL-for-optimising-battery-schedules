@@ -1,0 +1,9 @@
+{
+  "condition": "DQN + TFT + classifier (119D)",
+  "runs": 5,
+  "mean_test_reward": 11947.183342200002,
+  "sample_std_test_reward": 3367.8575596221885,
+  "median_test_reward": 12472.363175,
+  "min_test_reward": 7511.169691,
+  "max_test_reward": 15599.249695
+}

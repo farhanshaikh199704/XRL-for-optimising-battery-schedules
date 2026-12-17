@@ -1,0 +1,405 @@
+
+=================================================================
+PERFECT-FORESIGHT GA-MPC: H1_2025
+=================================================================
+H1_2025: 24/4344 (0.6%) | Reward: -518.14 | Elapsed: 0.1 min | ETA: 14.4 min
+H1_2025: 48/4344 (1.1%) | Reward: 267.97 | Elapsed: 0.2 min | ETA: 14.3 min
+H1_2025: 72/4344 (1.7%) | Reward: 267.97 | Elapsed: 0.2 min | ETA: 14.2 min
+H1_2025: 96/4344 (2.2%) | Reward: -288.76 | Elapsed: 0.3 min | ETA: 14.1 min
+H1_2025: 120/4344 (2.8%) | Reward: -288.76 | Elapsed: 0.4 min | ETA: 14.1 min
+H1_2025: 144/4344 (3.3%) | Reward: -288.76 | Elapsed: 0.5 min | ETA: 14.0 min
+H1_2025: 168/4344 (3.9%) | Reward: -440.16 | Elapsed: 0.6 min | ETA: 13.9 min
+H1_2025: 192/4344 (4.4%) | Reward: -1,377.28 | Elapsed: 0.6 min | ETA: 13.8 min
+H1_2025: 216/4344 (5.0%) | Reward: -527.19 | Elapsed: 0.7 min | ETA: 13.8 min
+H1_2025: 240/4344 (5.5%) | Reward: -773.58 | Elapsed: 0.8 min | ETA: 13.7 min
+H1_2025: 264/4344 (6.1%) | Reward: -773.58 | Elapsed: 0.9 min | ETA: 13.6 min
+H1_2025: 288/4344 (6.6%) | Reward: -773.58 | Elapsed: 1.0 min | ETA: 13.5 min
+H1_2025: 312/4344 (7.2%) | Reward: -773.58 | Elapsed: 1.0 min | ETA: 13.4 min
+H1_2025: 336/4344 (7.7%) | Reward: -2,092.69 | Elapsed: 1.1 min | ETA: 13.3 min
+H1_2025: 360/4344 (8.3%) | Reward: 227.12 | Elapsed: 1.2 min | ETA: 13.2 min
+H1_2025: 384/4344 (8.8%) | Reward: 227.12 | Elapsed: 1.3 min | ETA: 13.1 min
+H1_2025: 408/4344 (9.4%) | Reward: 227.12 | Elapsed: 1.4 min | ETA: 13.1 min
+H1_2025: 432/4344 (9.9%) | Reward: -16.49 | Elapsed: 1.4 min | ETA: 13.0 min
+H1_2025: 456/4344 (10.5%) | Reward: -16.49 | Elapsed: 1.5 min | ETA: 12.9 min
+H1_2025: 480/4344 (11.0%) | Reward: 2,868.18 | Elapsed: 1.6 min | ETA: 12.8 min
+H1_2025: 504/4344 (11.6%) | Reward: 2,868.18 | Elapsed: 1.7 min | ETA: 12.7 min
+H1_2025: 528/4344 (12.2%) | Reward: 2,828.93 | Elapsed: 1.8 min | ETA: 12.7 min
+H1_2025: 552/4344 (12.7%) | Reward: 2,828.93 | Elapsed: 1.8 min | ETA: 12.6 min
+H1_2025: 576/4344 (13.3%) | Reward: 2,119.05 | Elapsed: 1.9 min | ETA: 12.5 min
+H1_2025: 600/4344 (13.8%) | Reward: 2,838.14 | Elapsed: 2.0 min | ETA: 12.4 min
+H1_2025: 624/4344 (14.4%) | Reward: 2,838.14 | Elapsed: 2.1 min | ETA: 12.3 min
+H1_2025: 648/4344 (14.9%) | Reward: 2,344.57 | Elapsed: 2.2 min | ETA: 12.3 min
+H1_2025: 672/4344 (15.5%) | Reward: 3,096.55 | Elapsed: 2.2 min | ETA: 12.2 min
+H1_2025: 696/4344 (16.0%) | Reward: 2,325.81 | Elapsed: 2.3 min | ETA: 12.1 min
+H1_2025: 720/4344 (16.6%) | Reward: 2,323.02 | Elapsed: 2.4 min | ETA: 12.0 min
+H1_2025: 744/4344 (17.1%) | Reward: 2,229.67 | Elapsed: 2.5 min | ETA: 11.9 min
+H1_2025: 768/4344 (17.7%) | Reward: 2,229.67 | Elapsed: 2.5 min | ETA: 11.9 min
+H1_2025: 792/4344 (18.2%) | Reward: 2,229.67 | Elapsed: 2.6 min | ETA: 11.8 min
+H1_2025: 816/4344 (18.8%) | Reward: 1,925.03 | Elapsed: 2.7 min | ETA: 11.7 min
+H1_2025: 840/4344 (19.3%) | Reward: 1,511.84 | Elapsed: 2.8 min | ETA: 11.6 min
+H1_2025: 864/4344 (19.9%) | Reward: 1,511.84 | Elapsed: 2.9 min | ETA: 11.5 min
+H1_2025: 888/4344 (20.4%) | Reward: 1,511.84 | Elapsed: 2.9 min | ETA: 11.5 min
+H1_2025: 912/4344 (21.0%) | Reward: 1,511.84 | Elapsed: 3.0 min | ETA: 11.4 min
+H1_2025: 936/4344 (21.5%) | Reward: 1,219.06 | Elapsed: 3.1 min | ETA: 11.3 min
+H1_2025: 960/4344 (22.1%) | Reward: 1,157.85 | Elapsed: 3.2 min | ETA: 11.2 min
+H1_2025: 984/4344 (22.7%) | Reward: 1,056.36 | Elapsed: 3.3 min | ETA: 11.1 min
+H1_2025: 1008/4344 (23.2%) | Reward: 81.49 | Elapsed: 3.3 min | ETA: 11.1 min
+H1_2025: 1032/4344 (23.8%) | Reward: 81.49 | Elapsed: 3.4 min | ETA: 11.0 min
+H1_2025: 1056/4344 (24.3%) | Reward: 1,076.95 | Elapsed: 3.5 min | ETA: 10.9 min
+H1_2025: 1080/4344 (24.9%) | Reward: 1,468.63 | Elapsed: 3.6 min | ETA: 10.8 min
+H1_2025: 1104/4344 (25.4%) | Reward: 1,032.46 | Elapsed: 3.7 min | ETA: 10.7 min
+H1_2025: 1128/4344 (26.0%) | Reward: 1,032.46 | Elapsed: 3.7 min | ETA: 10.7 min
+H1_2025: 1152/4344 (26.5%) | Reward: 1,073.91 | Elapsed: 3.8 min | ETA: 10.6 min
+H1_2025: 1176/4344 (27.1%) | Reward: 1,073.91 | Elapsed: 3.9 min | ETA: 10.5 min
+H1_2025: 1200/4344 (27.6%) | Reward: 1,073.91 | Elapsed: 4.0 min | ETA: 10.4 min
+H1_2025: 1224/4344 (28.2%) | Reward: 1,073.91 | Elapsed: 4.1 min | ETA: 10.3 min
+H1_2025: 1248/4344 (28.7%) | Reward: 742.73 | Elapsed: 4.1 min | ETA: 10.3 min
+H1_2025: 1272/4344 (29.3%) | Reward: -168.99 | Elapsed: 4.2 min | ETA: 10.2 min
+H1_2025: 1296/4344 (29.8%) | Reward: 526.23 | Elapsed: 4.3 min | ETA: 10.1 min
+H1_2025: 1320/4344 (30.4%) | Reward: -465.29 | Elapsed: 4.4 min | ETA: 10.0 min
+H1_2025: 1344/4344 (30.9%) | Reward: 459.86 | Elapsed: 4.5 min | ETA: 10.0 min
+H1_2025: 1368/4344 (31.5%) | Reward: -924.72 | Elapsed: 4.5 min | ETA: 9.9 min
+H1_2025: 1392/4344 (32.0%) | Reward: -924.72 | Elapsed: 4.6 min | ETA: 9.8 min
+H1_2025: 1416/4344 (32.6%) | Reward: -494.85 | Elapsed: 4.7 min | ETA: 9.7 min
+H1_2025: 1440/4344 (33.1%) | Reward: -494.85 | Elapsed: 4.8 min | ETA: 9.6 min
+H1_2025: 1464/4344 (33.7%) | Reward: -1,041.98 | Elapsed: 4.9 min | ETA: 9.6 min
+H1_2025: 1488/4344 (34.3%) | Reward: 403.67 | Elapsed: 4.9 min | ETA: 9.5 min
+H1_2025: 1512/4344 (34.8%) | Reward: 860.39 | Elapsed: 5.0 min | ETA: 9.4 min
+H1_2025: 1536/4344 (35.4%) | Reward: 549.85 | Elapsed: 5.1 min | ETA: 9.3 min
+H1_2025: 1560/4344 (35.9%) | Reward: 949.72 | Elapsed: 5.2 min | ETA: 9.2 min
+H1_2025: 1584/4344 (36.5%) | Reward: 2,094.08 | Elapsed: 5.3 min | ETA: 9.2 min
+H1_2025: 1608/4344 (37.0%) | Reward: 2,602.78 | Elapsed: 5.3 min | ETA: 9.1 min
+H1_2025: 1632/4344 (37.6%) | Reward: 2,276.79 | Elapsed: 5.4 min | ETA: 9.0 min
+H1_2025: 1656/4344 (38.1%) | Reward: 3,184.36 | Elapsed: 5.5 min | ETA: 8.9 min
+H1_2025: 1680/4344 (38.7%) | Reward: 3,184.36 | Elapsed: 5.6 min | ETA: 8.8 min
+H1_2025: 1704/4344 (39.2%) | Reward: 3,184.36 | Elapsed: 5.7 min | ETA: 8.8 min
+H1_2025: 1728/4344 (39.8%) | Reward: 3,173.99 | Elapsed: 5.7 min | ETA: 8.7 min
+H1_2025: 1752/4344 (40.3%) | Reward: 3,172.34 | Elapsed: 5.8 min | ETA: 8.6 min
+H1_2025: 1776/4344 (40.9%) | Reward: 3,172.34 | Elapsed: 5.9 min | ETA: 8.5 min
+H1_2025: 1800/4344 (41.4%) | Reward: 3,341.26 | Elapsed: 6.0 min | ETA: 8.4 min
+H1_2025: 1824/4344 (42.0%) | Reward: 3,610.73 | Elapsed: 6.1 min | ETA: 8.4 min
+H1_2025: 1848/4344 (42.5%) | Reward: 3,275.28 | Elapsed: 6.1 min | ETA: 8.3 min
+H1_2025: 1872/4344 (43.1%) | Reward: 4,970.81 | Elapsed: 6.2 min | ETA: 8.2 min
+H1_2025: 1896/4344 (43.6%) | Reward: 6,274.82 | Elapsed: 6.3 min | ETA: 8.1 min
+H1_2025: 1920/4344 (44.2%) | Reward: 6,421.65 | Elapsed: 6.4 min | ETA: 8.0 min
+H1_2025: 1944/4344 (44.8%) | Reward: 6,121.03 | Elapsed: 6.5 min | ETA: 8.0 min
+H1_2025: 1968/4344 (45.3%) | Reward: 5,628.86 | Elapsed: 6.5 min | ETA: 7.9 min
+H1_2025: 1992/4344 (45.9%) | Reward: 6,616.51 | Elapsed: 6.6 min | ETA: 7.8 min
+H1_2025: 2016/4344 (46.4%) | Reward: 5,679.09 | Elapsed: 6.7 min | ETA: 7.7 min
+H1_2025: 2040/4344 (47.0%) | Reward: 5,679.09 | Elapsed: 6.8 min | ETA: 7.6 min
+H1_2025: 2064/4344 (47.5%) | Reward: 6,702.95 | Elapsed: 6.9 min | ETA: 7.6 min
+H1_2025: 2088/4344 (48.1%) | Reward: 7,192.38 | Elapsed: 6.9 min | ETA: 7.5 min
+H1_2025: 2112/4344 (48.6%) | Reward: 7,192.38 | Elapsed: 7.0 min | ETA: 7.4 min
+H1_2025: 2136/4344 (49.2%) | Reward: 7,078.52 | Elapsed: 7.1 min | ETA: 7.3 min
+H1_2025: 2160/4344 (49.7%) | Reward: 7,046.82 | Elapsed: 7.2 min | ETA: 7.3 min
+H1_2025: 2184/4344 (50.3%) | Reward: 8,277.46 | Elapsed: 7.3 min | ETA: 7.2 min
+H1_2025: 2208/4344 (50.8%) | Reward: 8,116.12 | Elapsed: 7.3 min | ETA: 7.1 min
+H1_2025: 2232/4344 (51.4%) | Reward: 9,311.96 | Elapsed: 7.4 min | ETA: 7.0 min
+H1_2025: 2256/4344 (51.9%) | Reward: 9,843.49 | Elapsed: 7.5 min | ETA: 6.9 min
+H1_2025: 2280/4344 (52.5%) | Reward: 10,117.42 | Elapsed: 7.6 min | ETA: 6.9 min
+H1_2025: 2304/4344 (53.0%) | Reward: 11,385.79 | Elapsed: 7.7 min | ETA: 6.8 min
+H1_2025: 2328/4344 (53.6%) | Reward: 11,865.58 | Elapsed: 7.7 min | ETA: 6.7 min
+H1_2025: 2352/4344 (54.1%) | Reward: 12,299.78 | Elapsed: 7.8 min | ETA: 6.6 min
+H1_2025: 2376/4344 (54.7%) | Reward: 12,520.17 | Elapsed: 7.9 min | ETA: 6.5 min
+H1_2025: 2400/4344 (55.2%) | Reward: 12,736.92 | Elapsed: 8.0 min | ETA: 6.5 min
+H1_2025: 2424/4344 (55.8%) | Reward: 13,147.34 | Elapsed: 8.1 min | ETA: 6.4 min
+H1_2025: 2448/4344 (56.4%) | Reward: 13,815.08 | Elapsed: 8.1 min | ETA: 6.3 min
+H1_2025: 2472/4344 (56.9%) | Reward: 13,667.13 | Elapsed: 8.2 min | ETA: 6.2 min
+H1_2025: 2496/4344 (57.5%) | Reward: 14,543.89 | Elapsed: 8.3 min | ETA: 6.1 min
+H1_2025: 2520/4344 (58.0%) | Reward: 14,748.13 | Elapsed: 8.4 min | ETA: 6.1 min
+H1_2025: 2544/4344 (58.6%) | Reward: 14,195.33 | Elapsed: 8.5 min | ETA: 6.0 min
+H1_2025: 2568/4344 (59.1%) | Reward: 14,675.97 | Elapsed: 8.5 min | ETA: 5.9 min
+H1_2025: 2592/4344 (59.7%) | Reward: 14,675.97 | Elapsed: 8.6 min | ETA: 5.8 min
+H1_2025: 2616/4344 (60.2%) | Reward: 14,377.83 | Elapsed: 8.7 min | ETA: 5.7 min
+H1_2025: 2640/4344 (60.8%) | Reward: 15,574.64 | Elapsed: 8.8 min | ETA: 5.7 min
+H1_2025: 2664/4344 (61.3%) | Reward: 15,397.59 | Elapsed: 8.9 min | ETA: 5.6 min
+H1_2025: 2688/4344 (61.9%) | Reward: 16,319.22 | Elapsed: 8.9 min | ETA: 5.5 min
+H1_2025: 2712/4344 (62.4%) | Reward: 16,319.22 | Elapsed: 9.0 min | ETA: 5.4 min
+H1_2025: 2736/4344 (63.0%) | Reward: 16,021.12 | Elapsed: 9.1 min | ETA: 5.3 min
+H1_2025: 2760/4344 (63.5%) | Reward: 16,021.12 | Elapsed: 9.2 min | ETA: 5.3 min
+H1_2025: 2784/4344 (64.1%) | Reward: 16,213.94 | Elapsed: 9.3 min | ETA: 5.2 min
+H1_2025: 2808/4344 (64.6%) | Reward: 16,949.43 | Elapsed: 9.3 min | ETA: 5.1 min
+H1_2025: 2832/4344 (65.2%) | Reward: 18,234.77 | Elapsed: 9.4 min | ETA: 5.0 min
+H1_2025: 2856/4344 (65.7%) | Reward: 17,888.12 | Elapsed: 9.5 min | ETA: 4.9 min
+H1_2025: 2880/4344 (66.3%) | Reward: 18,940.01 | Elapsed: 9.6 min | ETA: 4.9 min
+H1_2025: 2904/4344 (66.9%) | Reward: 20,152.84 | Elapsed: 9.7 min | ETA: 4.8 min
+H1_2025: 2928/4344 (67.4%) | Reward: 20,517.78 | Elapsed: 9.7 min | ETA: 4.7 min
+H1_2025: 2952/4344 (68.0%) | Reward: 20,517.78 | Elapsed: 9.8 min | ETA: 4.6 min
+H1_2025: 2976/4344 (68.5%) | Reward: 20,678.66 | Elapsed: 9.9 min | ETA: 4.5 min
+H1_2025: 3000/4344 (69.1%) | Reward: 20,678.66 | Elapsed: 10.0 min | ETA: 4.5 min
+H1_2025: 3024/4344 (69.6%) | Reward: 19,840.04 | Elapsed: 10.1 min | ETA: 4.4 min
+H1_2025: 3048/4344 (70.2%) | Reward: 19,319.43 | Elapsed: 10.1 min | ETA: 4.3 min
+H1_2025: 3072/4344 (70.7%) | Reward: 20,215.53 | Elapsed: 10.2 min | ETA: 4.2 min
+H1_2025: 3096/4344 (71.3%) | Reward: 20,567.55 | Elapsed: 10.3 min | ETA: 4.1 min
+H1_2025: 3120/4344 (71.8%) | Reward: 21,970.18 | Elapsed: 10.4 min | ETA: 4.1 min
+H1_2025: 3144/4344 (72.4%) | Reward: 23,628.54 | Elapsed: 10.5 min | ETA: 4.0 min
+H1_2025: 3168/4344 (72.9%) | Reward: 24,240.18 | Elapsed: 10.5 min | ETA: 3.9 min
+H1_2025: 3192/4344 (73.5%) | Reward: 25,646.64 | Elapsed: 10.6 min | ETA: 3.8 min
+H1_2025: 3216/4344 (74.0%) | Reward: 26,331.42 | Elapsed: 10.7 min | ETA: 3.8 min
+H1_2025: 3240/4344 (74.6%) | Reward: 26,721.71 | Elapsed: 10.8 min | ETA: 3.7 min
+H1_2025: 3264/4344 (75.1%) | Reward: 26,385.62 | Elapsed: 10.9 min | ETA: 3.6 min
+H1_2025: 3288/4344 (75.7%) | Reward: 27,101.69 | Elapsed: 10.9 min | ETA: 3.5 min
+H1_2025: 3312/4344 (76.2%) | Reward: 26,870.52 | Elapsed: 11.0 min | ETA: 3.4 min
+H1_2025: 3336/4344 (76.8%) | Reward: 28,258.66 | Elapsed: 11.1 min | ETA: 3.4 min
+H1_2025: 3360/4344 (77.3%) | Reward: 28,846.94 | Elapsed: 11.2 min | ETA: 3.3 min
+H1_2025: 3384/4344 (77.9%) | Reward: 28,493.22 | Elapsed: 11.3 min | ETA: 3.2 min
+H1_2025: 3408/4344 (78.5%) | Reward: 28,601.81 | Elapsed: 11.3 min | ETA: 3.1 min
+H1_2025: 3432/4344 (79.0%) | Reward: 29,276.41 | Elapsed: 11.4 min | ETA: 3.0 min
+H1_2025: 3456/4344 (79.6%) | Reward: 29,417.77 | Elapsed: 11.5 min | ETA: 3.0 min
+H1_2025: 3480/4344 (80.1%) | Reward: 29,058.48 | Elapsed: 11.6 min | ETA: 2.9 min
+H1_2025: 3504/4344 (80.7%) | Reward: 29,954.29 | Elapsed: 11.7 min | ETA: 2.8 min
+H1_2025: 3528/4344 (81.2%) | Reward: 28,996.51 | Elapsed: 11.7 min | ETA: 2.7 min
+H1_2025: 3552/4344 (81.8%) | Reward: 29,672.33 | Elapsed: 11.8 min | ETA: 2.6 min
+H1_2025: 3576/4344 (82.3%) | Reward: 29,348.21 | Elapsed: 11.9 min | ETA: 2.6 min
+H1_2025: 3600/4344 (82.9%) | Reward: 29,775.52 | Elapsed: 12.0 min | ETA: 2.5 min
+H1_2025: 3624/4344 (83.4%) | Reward: 30,636.20 | Elapsed: 12.1 min | ETA: 2.4 min
+H1_2025: 3648/4344 (84.0%) | Reward: 30,820.51 | Elapsed: 12.1 min | ETA: 2.3 min
+H1_2025: 3672/4344 (84.5%) | Reward: 31,684.62 | Elapsed: 12.2 min | ETA: 2.2 min
+H1_2025: 3696/4344 (85.1%) | Reward: 31,327.52 | Elapsed: 12.3 min | ETA: 2.2 min
+H1_2025: 3720/4344 (85.6%) | Reward: 32,277.12 | Elapsed: 12.4 min | ETA: 2.1 min
+H1_2025: 3744/4344 (86.2%) | Reward: 32,439.82 | Elapsed: 12.5 min | ETA: 2.0 min
+H1_2025: 3768/4344 (86.7%) | Reward: 32,746.44 | Elapsed: 12.5 min | ETA: 1.9 min
+H1_2025: 3792/4344 (87.3%) | Reward: 32,881.87 | Elapsed: 12.6 min | ETA: 1.8 min
+H1_2025: 3816/4344 (87.8%) | Reward: 33,109.74 | Elapsed: 12.7 min | ETA: 1.8 min
+H1_2025: 3840/4344 (88.4%) | Reward: 33,646.30 | Elapsed: 12.8 min | ETA: 1.7 min
+H1_2025: 3864/4344 (89.0%) | Reward: 33,673.75 | Elapsed: 12.9 min | ETA: 1.6 min
+H1_2025: 3888/4344 (89.5%) | Reward: 34,505.04 | Elapsed: 12.9 min | ETA: 1.5 min
+H1_2025: 3912/4344 (90.1%) | Reward: 34,859.38 | Elapsed: 13.0 min | ETA: 1.4 min
+H1_2025: 3936/4344 (90.6%) | Reward: 35,001.14 | Elapsed: 13.1 min | ETA: 1.4 min
+H1_2025: 3960/4344 (91.2%) | Reward: 34,938.40 | Elapsed: 13.2 min | ETA: 1.3 min
+H1_2025: 3984/4344 (91.7%) | Reward: 35,585.09 | Elapsed: 13.3 min | ETA: 1.2 min
+H1_2025: 4008/4344 (92.3%) | Reward: 36,293.29 | Elapsed: 13.3 min | ETA: 1.1 min
+H1_2025: 4032/4344 (92.8%) | Reward: 37,428.21 | Elapsed: 13.4 min | ETA: 1.0 min
+H1_2025: 4056/4344 (93.4%) | Reward: 37,744.94 | Elapsed: 13.5 min | ETA: 1.0 min
+H1_2025: 4080/4344 (93.9%) | Reward: 38,642.63 | Elapsed: 13.6 min | ETA: 0.9 min
+H1_2025: 4104/4344 (94.5%) | Reward: 39,355.33 | Elapsed: 13.7 min | ETA: 0.8 min
+H1_2025: 4128/4344 (95.0%) | Reward: 40,103.43 | Elapsed: 13.7 min | ETA: 0.7 min
+H1_2025: 4152/4344 (95.6%) | Reward: 41,080.75 | Elapsed: 13.8 min | ETA: 0.6 min
+H1_2025: 4176/4344 (96.1%) | Reward: 41,359.53 | Elapsed: 13.9 min | ETA: 0.6 min
+H1_2025: 4200/4344 (96.7%) | Reward: 41,191.92 | Elapsed: 14.0 min | ETA: 0.5 min
+H1_2025: 4224/4344 (97.2%) | Reward: 42,578.23 | Elapsed: 14.1 min | ETA: 0.4 min
+H1_2025: 4248/4344 (97.8%) | Reward: 42,578.23 | Elapsed: 14.1 min | ETA: 0.3 min
+H1_2025: 4272/4344 (98.3%) | Reward: 42,784.31 | Elapsed: 14.2 min | ETA: 0.2 min
+H1_2025: 4296/4344 (98.9%) | Reward: 42,998.52 | Elapsed: 14.3 min | ETA: 0.2 min
+H1_2025: 4320/4344 (99.4%) | Reward: 42,845.52 | Elapsed: 14.4 min | ETA: 0.1 min
+H1_2025: 4344/4344 (100.0%) | Reward: 44,479.50 | Elapsed: 14.5 min | ETA: 0.0 min
+
+PERIOD COMPLETE:
+{
+  "period": "H1_2025",
+  "split": "validation",
+  "benchmark": "perfect_foresight_GA_MPC",
+  "hours": 4344,
+  "total_realised_reward": 44479.50283490253,
+  "mean_hourly_reward": 10.23929623271237,
+  "total_optimiser_evaluations": 3475200,
+  "population_size": 40,
+  "generations": 20,
+  "horizon_hours": 24,
+  "elapsed_minutes": 14.461521447616784
+}
+
+=================================================================
+PERFECT-FORESIGHT GA-MPC: H2_2025
+=================================================================
+H2_2025: 24/4416 (0.5%) | Reward: 2,454.05 | Elapsed: 0.1 min | ETA: 14.6 min
+H2_2025: 48/4416 (1.1%) | Reward: 3,094.30 | Elapsed: 0.2 min | ETA: 14.6 min
+H2_2025: 72/4416 (1.6%) | Reward: 3,039.23 | Elapsed: 0.2 min | ETA: 14.5 min
+H2_2025: 96/4416 (2.2%) | Reward: 3,405.13 | Elapsed: 0.3 min | ETA: 14.4 min
+H2_2025: 120/4416 (2.7%) | Reward: 3,624.22 | Elapsed: 0.4 min | ETA: 14.3 min
+H2_2025: 144/4416 (3.3%) | Reward: 3,777.19 | Elapsed: 0.5 min | ETA: 14.2 min
+H2_2025: 168/4416 (3.8%) | Reward: 2,988.45 | Elapsed: 0.6 min | ETA: 14.1 min
+H2_2025: 192/4416 (4.3%) | Reward: 3,538.44 | Elapsed: 0.6 min | ETA: 14.1 min
+H2_2025: 216/4416 (4.9%) | Reward: 2,975.94 | Elapsed: 0.7 min | ETA: 14.0 min
+H2_2025: 240/4416 (5.4%) | Reward: 3,206.66 | Elapsed: 0.8 min | ETA: 13.9 min
+H2_2025: 264/4416 (6.0%) | Reward: 3,115.87 | Elapsed: 0.9 min | ETA: 13.8 min
+H2_2025: 288/4416 (6.5%) | Reward: 3,356.72 | Elapsed: 1.0 min | ETA: 13.7 min
+H2_2025: 312/4416 (7.1%) | Reward: 3,615.85 | Elapsed: 1.0 min | ETA: 13.7 min
+H2_2025: 336/4416 (7.6%) | Reward: 3,615.85 | Elapsed: 1.1 min | ETA: 13.6 min
+H2_2025: 360/4416 (8.2%) | Reward: 3,603.12 | Elapsed: 1.2 min | ETA: 13.5 min
+H2_2025: 384/4416 (8.7%) | Reward: 2,616.21 | Elapsed: 1.3 min | ETA: 13.4 min
+H2_2025: 408/4416 (9.2%) | Reward: 2,598.30 | Elapsed: 1.4 min | ETA: 13.3 min
+H2_2025: 432/4416 (9.8%) | Reward: 2,820.91 | Elapsed: 1.4 min | ETA: 13.2 min
+H2_2025: 456/4416 (10.3%) | Reward: 2,479.74 | Elapsed: 1.5 min | ETA: 13.2 min
+H2_2025: 480/4416 (10.9%) | Reward: 2,977.40 | Elapsed: 1.6 min | ETA: 13.1 min
+H2_2025: 504/4416 (11.4%) | Reward: 2,977.40 | Elapsed: 1.7 min | ETA: 13.0 min
+H2_2025: 528/4416 (12.0%) | Reward: 2,973.10 | Elapsed: 1.8 min | ETA: 12.9 min
+H2_2025: 552/4416 (12.5%) | Reward: 2,973.10 | Elapsed: 1.8 min | ETA: 12.8 min
+H2_2025: 576/4416 (13.0%) | Reward: 1,926.99 | Elapsed: 1.9 min | ETA: 12.8 min
+H2_2025: 600/4416 (13.6%) | Reward: 2,318.43 | Elapsed: 2.0 min | ETA: 12.7 min
+H2_2025: 624/4416 (14.1%) | Reward: 1,544.61 | Elapsed: 2.1 min | ETA: 12.6 min
+H2_2025: 648/4416 (14.7%) | Reward: 1,454.80 | Elapsed: 2.2 min | ETA: 12.5 min
+H2_2025: 672/4416 (15.2%) | Reward: 1,951.02 | Elapsed: 2.2 min | ETA: 12.4 min
+H2_2025: 696/4416 (15.8%) | Reward: 1,951.02 | Elapsed: 2.3 min | ETA: 12.4 min
+H2_2025: 720/4416 (16.3%) | Reward: 1,951.02 | Elapsed: 2.4 min | ETA: 12.3 min
+H2_2025: 744/4416 (16.8%) | Reward: 1,646.68 | Elapsed: 2.5 min | ETA: 12.2 min
+H2_2025: 768/4416 (17.4%) | Reward: 1,705.10 | Elapsed: 2.6 min | ETA: 12.1 min
+H2_2025: 792/4416 (17.9%) | Reward: 1,793.58 | Elapsed: 2.6 min | ETA: 12.1 min
+H2_2025: 816/4416 (18.5%) | Reward: 1,541.00 | Elapsed: 2.7 min | ETA: 12.0 min
+H2_2025: 840/4416 (19.0%) | Reward: 1,541.00 | Elapsed: 2.8 min | ETA: 11.9 min
+H2_2025: 864/4416 (19.6%) | Reward: 1,546.74 | Elapsed: 2.9 min | ETA: 11.8 min
+H2_2025: 888/4416 (20.1%) | Reward: 1,715.13 | Elapsed: 3.0 min | ETA: 11.7 min
+H2_2025: 912/4416 (20.7%) | Reward: 2,348.12 | Elapsed: 3.0 min | ETA: 11.7 min
+H2_2025: 936/4416 (21.2%) | Reward: 2,764.19 | Elapsed: 3.1 min | ETA: 11.6 min
+H2_2025: 960/4416 (21.7%) | Reward: 3,118.19 | Elapsed: 3.2 min | ETA: 11.5 min
+H2_2025: 984/4416 (22.3%) | Reward: 2,914.65 | Elapsed: 3.3 min | ETA: 11.4 min
+H2_2025: 1008/4416 (22.8%) | Reward: 4,167.55 | Elapsed: 3.4 min | ETA: 11.4 min
+H2_2025: 1032/4416 (23.4%) | Reward: 3,787.64 | Elapsed: 3.4 min | ETA: 11.3 min
+H2_2025: 1056/4416 (23.9%) | Reward: 5,015.62 | Elapsed: 3.5 min | ETA: 11.2 min
+H2_2025: 1080/4416 (24.5%) | Reward: 5,871.35 | Elapsed: 3.6 min | ETA: 11.1 min
+H2_2025: 1104/4416 (25.0%) | Reward: 6,077.88 | Elapsed: 3.7 min | ETA: 11.0 min
+H2_2025: 1128/4416 (25.5%) | Reward: 6,130.66 | Elapsed: 3.8 min | ETA: 11.0 min
+H2_2025: 1152/4416 (26.1%) | Reward: 5,860.29 | Elapsed: 3.8 min | ETA: 10.9 min
+H2_2025: 1176/4416 (26.6%) | Reward: 6,568.10 | Elapsed: 3.9 min | ETA: 10.8 min
+H2_2025: 1200/4416 (27.2%) | Reward: 6,686.39 | Elapsed: 4.0 min | ETA: 10.7 min
+H2_2025: 1224/4416 (27.7%) | Reward: 5,922.01 | Elapsed: 4.1 min | ETA: 10.6 min
+H2_2025: 1248/4416 (28.3%) | Reward: 5,922.01 | Elapsed: 4.2 min | ETA: 10.6 min
+H2_2025: 1272/4416 (28.8%) | Reward: 5,991.46 | Elapsed: 4.2 min | ETA: 10.5 min
+H2_2025: 1296/4416 (29.3%) | Reward: 6,448.91 | Elapsed: 4.3 min | ETA: 10.4 min
+H2_2025: 1320/4416 (29.9%) | Reward: 6,174.19 | Elapsed: 4.4 min | ETA: 10.3 min
+H2_2025: 1344/4416 (30.4%) | Reward: 7,471.68 | Elapsed: 4.5 min | ETA: 10.2 min
+H2_2025: 1368/4416 (31.0%) | Reward: 7,923.93 | Elapsed: 4.6 min | ETA: 10.2 min
+H2_2025: 1392/4416 (31.5%) | Reward: 8,416.26 | Elapsed: 4.6 min | ETA: 10.1 min
+H2_2025: 1416/4416 (32.1%) | Reward: 8,329.16 | Elapsed: 4.7 min | ETA: 10.0 min
+H2_2025: 1440/4416 (32.6%) | Reward: 8,329.16 | Elapsed: 4.8 min | ETA: 9.9 min
+H2_2025: 1464/4416 (33.2%) | Reward: 8,593.67 | Elapsed: 4.9 min | ETA: 9.8 min
+H2_2025: 1488/4416 (33.7%) | Reward: 8,256.81 | Elapsed: 5.0 min | ETA: 9.8 min
+H2_2025: 1512/4416 (34.2%) | Reward: 9,651.62 | Elapsed: 5.0 min | ETA: 9.7 min
+H2_2025: 1536/4416 (34.8%) | Reward: 10,445.51 | Elapsed: 5.1 min | ETA: 9.6 min
+H2_2025: 1560/4416 (35.3%) | Reward: 10,547.53 | Elapsed: 5.2 min | ETA: 9.5 min
+H2_2025: 1584/4416 (35.9%) | Reward: 11,928.28 | Elapsed: 5.3 min | ETA: 9.4 min
+H2_2025: 1608/4416 (36.4%) | Reward: 11,707.28 | Elapsed: 5.4 min | ETA: 9.4 min
+H2_2025: 1632/4416 (37.0%) | Reward: 11,979.17 | Elapsed: 5.4 min | ETA: 9.3 min
+H2_2025: 1656/4416 (37.5%) | Reward: 12,090.18 | Elapsed: 5.5 min | ETA: 9.2 min
+H2_2025: 1680/4416 (38.0%) | Reward: 14,114.65 | Elapsed: 5.6 min | ETA: 9.1 min
+H2_2025: 1704/4416 (38.6%) | Reward: 15,683.82 | Elapsed: 5.7 min | ETA: 9.0 min
+H2_2025: 1728/4416 (39.1%) | Reward: 15,784.54 | Elapsed: 5.8 min | ETA: 9.0 min
+H2_2025: 1752/4416 (39.7%) | Reward: 16,066.49 | Elapsed: 5.8 min | ETA: 8.9 min
+H2_2025: 1776/4416 (40.2%) | Reward: 16,184.02 | Elapsed: 5.9 min | ETA: 8.8 min
+H2_2025: 1800/4416 (40.8%) | Reward: 16,394.01 | Elapsed: 6.0 min | ETA: 8.7 min
+H2_2025: 1824/4416 (41.3%) | Reward: 16,765.44 | Elapsed: 6.1 min | ETA: 8.6 min
+H2_2025: 1848/4416 (41.8%) | Reward: 16,765.44 | Elapsed: 6.2 min | ETA: 8.6 min
+H2_2025: 1872/4416 (42.4%) | Reward: 16,843.39 | Elapsed: 6.2 min | ETA: 8.5 min
+H2_2025: 1896/4416 (42.9%) | Reward: 17,083.24 | Elapsed: 6.3 min | ETA: 8.4 min
+H2_2025: 1920/4416 (43.5%) | Reward: 16,680.96 | Elapsed: 6.4 min | ETA: 8.3 min
+H2_2025: 1944/4416 (44.0%) | Reward: 19,230.20 | Elapsed: 6.5 min | ETA: 8.2 min
+H2_2025: 1968/4416 (44.6%) | Reward: 19,564.42 | Elapsed: 6.6 min | ETA: 8.2 min
+H2_2025: 1992/4416 (45.1%) | Reward: 19,095.53 | Elapsed: 6.6 min | ETA: 8.1 min
+H2_2025: 2016/4416 (45.7%) | Reward: 19,095.53 | Elapsed: 6.7 min | ETA: 8.0 min
+H2_2025: 2040/4416 (46.2%) | Reward: 19,998.39 | Elapsed: 6.8 min | ETA: 7.9 min
+H2_2025: 2064/4416 (46.7%) | Reward: 19,875.91 | Elapsed: 6.9 min | ETA: 7.8 min
+H2_2025: 2088/4416 (47.3%) | Reward: 19,384.45 | Elapsed: 7.0 min | ETA: 7.8 min
+H2_2025: 2112/4416 (47.8%) | Reward: 19,886.62 | Elapsed: 7.0 min | ETA: 7.7 min
+H2_2025: 2136/4416 (48.4%) | Reward: 19,184.48 | Elapsed: 7.1 min | ETA: 7.6 min
+H2_2025: 2160/4416 (48.9%) | Reward: 19,155.03 | Elapsed: 7.2 min | ETA: 7.5 min
+H2_2025: 2184/4416 (49.5%) | Reward: 21,506.90 | Elapsed: 7.3 min | ETA: 7.4 min
+H2_2025: 2208/4416 (50.0%) | Reward: 22,681.04 | Elapsed: 7.4 min | ETA: 7.4 min
+H2_2025: 2232/4416 (50.5%) | Reward: 23,666.92 | Elapsed: 7.4 min | ETA: 7.3 min
+H2_2025: 2256/4416 (51.1%) | Reward: 23,666.92 | Elapsed: 7.5 min | ETA: 7.2 min
+H2_2025: 2280/4416 (51.6%) | Reward: 23,666.92 | Elapsed: 7.6 min | ETA: 7.1 min
+H2_2025: 2304/4416 (52.2%) | Reward: 23,666.92 | Elapsed: 7.7 min | ETA: 7.0 min
+H2_2025: 2328/4416 (52.7%) | Reward: 23,363.79 | Elapsed: 7.8 min | ETA: 7.0 min
+H2_2025: 2352/4416 (53.3%) | Reward: 23,264.59 | Elapsed: 7.8 min | ETA: 6.9 min
+H2_2025: 2376/4416 (53.8%) | Reward: 24,651.14 | Elapsed: 7.9 min | ETA: 6.8 min
+H2_2025: 2400/4416 (54.3%) | Reward: 24,651.14 | Elapsed: 8.0 min | ETA: 6.7 min
+H2_2025: 2424/4416 (54.9%) | Reward: 24,651.14 | Elapsed: 8.1 min | ETA: 6.6 min
+H2_2025: 2448/4416 (55.4%) | Reward: 24,651.14 | Elapsed: 8.2 min | ETA: 6.6 min
+H2_2025: 2472/4416 (56.0%) | Reward: 24,543.94 | Elapsed: 8.2 min | ETA: 6.5 min
+H2_2025: 2496/4416 (56.5%) | Reward: 23,694.43 | Elapsed: 8.3 min | ETA: 6.4 min
+H2_2025: 2520/4416 (57.1%) | Reward: 25,668.60 | Elapsed: 8.4 min | ETA: 6.3 min
+H2_2025: 2544/4416 (57.6%) | Reward: 27,067.01 | Elapsed: 8.5 min | ETA: 6.2 min
+H2_2025: 2568/4416 (58.2%) | Reward: 27,461.23 | Elapsed: 8.6 min | ETA: 6.2 min
+H2_2025: 2592/4416 (58.7%) | Reward: 27,461.23 | Elapsed: 8.6 min | ETA: 6.1 min
+H2_2025: 2616/4416 (59.2%) | Reward: 27,461.23 | Elapsed: 8.7 min | ETA: 6.0 min
+H2_2025: 2640/4416 (59.8%) | Reward: 27,461.23 | Elapsed: 8.8 min | ETA: 5.9 min
+H2_2025: 2664/4416 (60.3%) | Reward: 27,461.23 | Elapsed: 8.9 min | ETA: 5.8 min
+H2_2025: 2688/4416 (60.9%) | Reward: 27,461.23 | Elapsed: 9.0 min | ETA: 5.8 min
+H2_2025: 2712/4416 (61.4%) | Reward: 27,447.60 | Elapsed: 9.0 min | ETA: 5.7 min
+H2_2025: 2736/4416 (62.0%) | Reward: 28,147.64 | Elapsed: 9.1 min | ETA: 5.6 min
+H2_2025: 2760/4416 (62.5%) | Reward: 28,147.64 | Elapsed: 9.2 min | ETA: 5.5 min
+H2_2025: 2784/4416 (63.0%) | Reward: 28,147.64 | Elapsed: 9.3 min | ETA: 5.4 min
+H2_2025: 2808/4416 (63.6%) | Reward: 27,788.58 | Elapsed: 9.4 min | ETA: 5.4 min
+H2_2025: 2832/4416 (64.1%) | Reward: 27,788.58 | Elapsed: 9.4 min | ETA: 5.3 min
+H2_2025: 2856/4416 (64.7%) | Reward: 27,788.58 | Elapsed: 9.5 min | ETA: 5.2 min
+H2_2025: 2880/4416 (65.2%) | Reward: 27,788.58 | Elapsed: 9.6 min | ETA: 5.1 min
+H2_2025: 2904/4416 (65.8%) | Reward: 27,565.34 | Elapsed: 9.7 min | ETA: 5.0 min
+H2_2025: 2928/4416 (66.3%) | Reward: 27,565.34 | Elapsed: 9.8 min | ETA: 5.0 min
+H2_2025: 2952/4416 (66.8%) | Reward: 28,170.66 | Elapsed: 9.8 min | ETA: 4.9 min
+H2_2025: 2976/4416 (67.4%) | Reward: 28,170.66 | Elapsed: 9.9 min | ETA: 4.8 min
+H2_2025: 3000/4416 (67.9%) | Reward: 27,292.59 | Elapsed: 10.0 min | ETA: 4.7 min
+H2_2025: 3024/4416 (68.5%) | Reward: 27,474.17 | Elapsed: 10.1 min | ETA: 4.6 min
+H2_2025: 3048/4416 (69.0%) | Reward: 27,080.80 | Elapsed: 10.2 min | ETA: 4.6 min
+H2_2025: 3072/4416 (69.6%) | Reward: 27,771.73 | Elapsed: 10.2 min | ETA: 4.5 min
+H2_2025: 3096/4416 (70.1%) | Reward: 27,771.73 | Elapsed: 10.3 min | ETA: 4.4 min
+H2_2025: 3120/4416 (70.7%) | Reward: 27,771.73 | Elapsed: 10.4 min | ETA: 4.3 min
+H2_2025: 3144/4416 (71.2%) | Reward: 27,771.73 | Elapsed: 10.5 min | ETA: 4.2 min
+H2_2025: 3168/4416 (71.7%) | Reward: 27,771.73 | Elapsed: 10.6 min | ETA: 4.2 min
+H2_2025: 3192/4416 (72.3%) | Reward: 27,771.73 | Elapsed: 10.6 min | ETA: 4.1 min
+H2_2025: 3216/4416 (72.8%) | Reward: 27,771.73 | Elapsed: 10.7 min | ETA: 4.0 min
+H2_2025: 3240/4416 (73.4%) | Reward: 27,771.73 | Elapsed: 10.8 min | ETA: 3.9 min
+H2_2025: 3264/4416 (73.9%) | Reward: 27,358.68 | Elapsed: 10.9 min | ETA: 3.8 min
+H2_2025: 3288/4416 (74.5%) | Reward: 28,032.21 | Elapsed: 11.0 min | ETA: 3.8 min
+H2_2025: 3312/4416 (75.0%) | Reward: 28,032.21 | Elapsed: 11.0 min | ETA: 3.7 min
+H2_2025: 3336/4416 (75.5%) | Reward: 26,999.04 | Elapsed: 11.1 min | ETA: 3.6 min
+H2_2025: 3360/4416 (76.1%) | Reward: 26,999.04 | Elapsed: 11.2 min | ETA: 3.5 min
+H2_2025: 3384/4416 (76.6%) | Reward: 26,999.04 | Elapsed: 11.3 min | ETA: 3.4 min
+H2_2025: 3408/4416 (77.2%) | Reward: 26,999.04 | Elapsed: 11.4 min | ETA: 3.4 min
+H2_2025: 3432/4416 (77.7%) | Reward: 26,857.50 | Elapsed: 11.4 min | ETA: 3.3 min
+H2_2025: 3456/4416 (78.3%) | Reward: 27,220.98 | Elapsed: 11.5 min | ETA: 3.2 min
+H2_2025: 3480/4416 (78.8%) | Reward: 27,220.98 | Elapsed: 11.6 min | ETA: 3.1 min
+H2_2025: 3504/4416 (79.3%) | Reward: 26,801.80 | Elapsed: 11.7 min | ETA: 3.0 min
+H2_2025: 3528/4416 (79.9%) | Reward: 27,353.58 | Elapsed: 11.8 min | ETA: 3.0 min
+H2_2025: 3552/4416 (80.4%) | Reward: 28,234.03 | Elapsed: 11.8 min | ETA: 2.9 min
+H2_2025: 3576/4416 (81.0%) | Reward: 28,948.28 | Elapsed: 11.9 min | ETA: 2.8 min
+H2_2025: 3600/4416 (81.5%) | Reward: 28,948.28 | Elapsed: 12.0 min | ETA: 2.7 min
+H2_2025: 3624/4416 (82.1%) | Reward: 28,475.05 | Elapsed: 12.1 min | ETA: 2.6 min
+H2_2025: 3648/4416 (82.6%) | Reward: 28,475.05 | Elapsed: 12.2 min | ETA: 2.6 min
+H2_2025: 3672/4416 (83.2%) | Reward: 27,518.41 | Elapsed: 12.2 min | ETA: 2.5 min
+H2_2025: 3696/4416 (83.7%) | Reward: 28,110.08 | Elapsed: 12.3 min | ETA: 2.4 min
+H2_2025: 3720/4416 (84.2%) | Reward: 28,110.08 | Elapsed: 12.4 min | ETA: 2.3 min
+H2_2025: 3744/4416 (84.8%) | Reward: 28,787.39 | Elapsed: 12.5 min | ETA: 2.2 min
+H2_2025: 3768/4416 (85.3%) | Reward: 28,787.39 | Elapsed: 12.6 min | ETA: 2.2 min
+H2_2025: 3792/4416 (85.9%) | Reward: 28,543.49 | Elapsed: 12.6 min | ETA: 2.1 min
+H2_2025: 3816/4416 (86.4%) | Reward: 28,543.49 | Elapsed: 12.7 min | ETA: 2.0 min
+H2_2025: 3840/4416 (87.0%) | Reward: 28,543.49 | Elapsed: 12.8 min | ETA: 1.9 min
+H2_2025: 3864/4416 (87.5%) | Reward: 28,133.90 | Elapsed: 12.9 min | ETA: 1.8 min
+H2_2025: 3888/4416 (88.0%) | Reward: 28,603.53 | Elapsed: 13.0 min | ETA: 1.8 min
+H2_2025: 3912/4416 (88.6%) | Reward: 28,603.53 | Elapsed: 13.0 min | ETA: 1.7 min
+H2_2025: 3936/4416 (89.1%) | Reward: 27,287.20 | Elapsed: 13.1 min | ETA: 1.6 min
+H2_2025: 3960/4416 (89.7%) | Reward: 27,864.70 | Elapsed: 13.2 min | ETA: 1.5 min
+H2_2025: 3984/4416 (90.2%) | Reward: 27,864.70 | Elapsed: 13.3 min | ETA: 1.4 min
+H2_2025: 4008/4416 (90.8%) | Reward: 27,864.70 | Elapsed: 13.3 min | ETA: 1.4 min
+H2_2025: 4032/4416 (91.3%) | Reward: 27,510.47 | Elapsed: 13.4 min | ETA: 1.3 min
+H2_2025: 4056/4416 (91.8%) | Reward: 27,510.47 | Elapsed: 13.5 min | ETA: 1.2 min
+H2_2025: 4080/4416 (92.4%) | Reward: 27,510.47 | Elapsed: 13.6 min | ETA: 1.1 min
+H2_2025: 4104/4416 (92.9%) | Reward: 27,510.47 | Elapsed: 13.7 min | ETA: 1.0 min
+H2_2025: 4128/4416 (93.5%) | Reward: 27,515.66 | Elapsed: 13.7 min | ETA: 1.0 min
+H2_2025: 4152/4416 (94.0%) | Reward: 27,515.66 | Elapsed: 13.8 min | ETA: 0.9 min
+H2_2025: 4176/4416 (94.6%) | Reward: 27,515.66 | Elapsed: 13.9 min | ETA: 0.8 min
+H2_2025: 4200/4416 (95.1%) | Reward: 27,515.66 | Elapsed: 14.0 min | ETA: 0.7 min
+H2_2025: 4224/4416 (95.7%) | Reward: 27,515.66 | Elapsed: 14.1 min | ETA: 0.6 min
+H2_2025: 4248/4416 (96.2%) | Reward: 27,515.66 | Elapsed: 14.1 min | ETA: 0.6 min
+H2_2025: 4272/4416 (96.7%) | Reward: 27,515.66 | Elapsed: 14.2 min | ETA: 0.5 min
+H2_2025: 4296/4416 (97.3%) | Reward: 26,542.28 | Elapsed: 14.3 min | ETA: 0.4 min
+H2_2025: 4320/4416 (97.8%) | Reward: 26,542.28 | Elapsed: 14.4 min | ETA: 0.3 min
+H2_2025: 4344/4416 (98.4%) | Reward: 25,420.27 | Elapsed: 14.5 min | ETA: 0.2 min
+H2_2025: 4368/4416 (98.9%) | Reward: 25,851.97 | Elapsed: 14.5 min | ETA: 0.2 min
+H2_2025: 4392/4416 (99.5%) | Reward: 25,851.97 | Elapsed: 14.6 min | ETA: 0.1 min
+H2_2025: 4416/4416 (100.0%) | Reward: 25,851.97 | Elapsed: 14.7 min | ETA: 0.0 min
+
+PERIOD COMPLETE:
+{
+  "period": "H2_2025",
+  "split": "test",
+  "benchmark": "perfect_foresight_GA_MPC",
+  "hours": 4416,
+  "total_realised_reward": 25851.965438922623,
+  "mean_hourly_reward": 5.854158840335739,
+  "total_optimiser_evaluations": 3532800,
+  "population_size": 40,
+  "generations": 20,
+  "horizon_hours": 24,
+  "elapsed_minutes": 14.70514679493305
+}
+
+BOTH PERIODS COMPLETED.

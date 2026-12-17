@@ -1,0 +1,28 @@
+[
+  {
+    "period": "H1_2025",
+    "split": "validation",
+    "benchmark": "perfect_foresight_GA_MPC",
+    "hours": 4344,
+    "total_realised_reward": 44479.50283490253,
+    "mean_hourly_reward": 10.23929623271237,
+    "total_optimiser_evaluations": 3475200,
+    "population_size": 40,
+    "generations": 20,
+    "horizon_hours": 24,
+    "elapsed_minutes": 14.461521447616784
+  },
+  {
+    "period": "H2_2025",
+    "split": "test",
+    "benchmark": "perfect_foresight_GA_MPC",
+    "hours": 4416,
+    "total_realised_reward": 25851.965438922623,
+    "mean_hourly_reward": 5.854158840335739,
+    "total_optimiser_evaluations": 3532800,
+    "population_size": 40,
+    "generations": 20,
+    "horizon_hours": 24,
+    "elapsed_minutes": 14.70514679493305
+  }
+]

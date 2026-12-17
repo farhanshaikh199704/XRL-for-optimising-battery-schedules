@@ -1,0 +1,127 @@
+{
+  "recording": {
+    "steps": 4416,
+    "total_reward": 8027.7097267434,
+    "mean_step_reward": 1.8178690504400816,
+    "observation_dimension": 117,
+    "observations_are_policy_inputs": true,
+    "tracked_fields": [
+      "actions",
+      "bes_energy_flows",
+      "degr_costs",
+      "e_balances",
+      "rewards",
+      "socs"
+    ],
+    "tracking_series_aligned": {
+      "soc": true,
+      "energy_flow": true,
+      "degradation_cost": true,
+      "tracked_reward": true,
+      "tracked_action": true
+    }
+  },
+  "q1_top_features": [
+    {
+      "algorithm": "SAC",
+      "feature": "soc",
+      "mean_actor_action_change": 0.2310170829296112,
+      "mean_absolute_critic1_change": 0.039643216878175735,
+      "mean_absolute_critic2_change": 0.04047716036438942,
+      "n_observations": 2000,
+      "method": "permutation_actor_twin_critic_sensitivity"
+    },
+    {
+      "algorithm": "SAC",
+      "feature": "Residual_load_t1",
+      "mean_actor_action_change": 0.19144856929779053,
+      "mean_absolute_critic1_change": 0.016685837879776955,
+      "mean_absolute_critic2_change": 0.014968802221119404,
+      "n_observations": 2000,
+      "method": "permutation_actor_twin_critic_sensitivity"
+    },
+    {
+      "algorithm": "SAC",
+      "feature": "sin_hour",
+      "mean_actor_action_change": 0.19001959264278412,
+      "mean_absolute_critic1_change": 0.01065957173705101,
+      "mean_absolute_critic2_change": 0.010885101743042469,
+      "n_observations": 2000,
+      "method": "permutation_actor_twin_critic_sensitivity"
+    },
+    {
+      "algorithm": "SAC",
+      "feature": "cos_weekday",
+      "mean_actor_action_change": 0.18517734110355377,
+      "mean_absolute_critic1_change": 0.009967033751308918,
+      "mean_absolute_critic2_change": 0.010343402624130249,
+      "n_observations": 2000,
+      "method": "permutation_actor_twin_critic_sensitivity"
+    },
+    {
+      "algorithm": "SAC",
+      "feature": "cos_month",
+      "mean_actor_action_change": 0.17623227834701538,
+      "mean_absolute_critic1_change": 0.03530130162835121,
+      "mean_absolute_critic2_change": 0.03573191910982132,
+      "n_observations": 2000,
+      "method": "permutation_actor_twin_critic_sensitivity"
+    },
+    {
+      "algorithm": "SAC",
+      "feature": "Wind_onshore_t1",
+      "mean_actor_action_change": 0.16827292740345,
+      "mean_absolute_critic1_change": 0.012133268639445305,
+      "mean_absolute_critic2_change": 0.00978966522961855,
+      "n_observations": 2000,
+      "method": "permutation_actor_twin_critic_sensitivity"
+    },
+    {
+      "algorithm": "SAC",
+      "feature": "Solar_t1",
+      "mean_actor_action_change": 0.16792376339435577,
+      "mean_absolute_critic1_change": 0.01152010913938284,
+      "mean_absolute_critic2_change": 0.013613450340926647,
+      "n_observations": 2000,
+      "method": "permutation_actor_twin_critic_sensitivity"
+    },
+    {
+      "algorithm": "SAC",
+      "feature": "cos_hour",
+      "mean_actor_action_change": 0.16348929703235626,
+      "mean_absolute_critic1_change": 0.010501363314688206,
+      "mean_absolute_critic2_change": 0.011553201824426651,
+      "n_observations": 2000,
+      "method": "permutation_actor_twin_critic_sensitivity"
+    },
+    {
+      "algorithm": "SAC",
+      "feature": "Wind_offshore_t1",
+      "mean_actor_action_change": 0.1632169634103775,
+      "mean_absolute_critic1_change": 0.010057401843369007,
+      "mean_absolute_critic2_change": 0.008361880667507648,
+      "n_observations": 2000,
+      "method": "permutation_actor_twin_critic_sensitivity"
+    },
+    {
+      "algorithm": "SAC",
+      "feature": "Net_load_t1",
+      "mean_actor_action_change": 0.16004891693592072,
+      "mean_absolute_critic1_change": 0.008854305371642113,
+      "mean_absolute_critic2_change": 0.009979869239032269,
+      "n_observations": 2000,
+      "method": "permutation_actor_twin_critic_sensitivity"
+    }
+  ],
+  "q2": {
+    "steps": 4416,
+    "total_reward": 8027.7097267434,
+    "mean_step_reward": 1.8178690504400816,
+    "negative_reward_steps": 98,
+    "positive_reward_steps": 80,
+    "financial_components": [
+      "grid_cash_flow",
+      "degradation_cost"
+    ]
+  }
+}

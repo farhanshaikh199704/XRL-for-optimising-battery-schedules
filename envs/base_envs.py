@@ -91,6 +91,8 @@ class BaseEnv(gym.Env):
         elif value == "high":
             self._precision_float = np.float128
             self._precision_int = np.int32
+        else:
+            raise ValueError("precision_level must be 'low', 'medium', or 'high'.")
 
     @abc.abstractmethod
     def reset(self, seed=None, options=None):
@@ -177,8 +179,28 @@ class BaseEnv(gym.Env):
         :param pv_capacity_mw: A float that represents the PV capacity (in MW). Default is 0.
         :return: A pandas DataFrame that represents the data for the environment.
         """
-        # Open main data file
+        # Load the dataset without changing its row order: rows represent
+        # the chronological sequence followed by the battery environment.
         data = pd.read_csv(data_file, index_col=0)
+
+        # Validate observation columns and the reward price before filtering.
+        state_vars = list(state_vars)
+        if len(state_vars) != len(set(state_vars)):
+            duplicates = sorted({name for name in state_vars if state_vars.count(name) > 1})
+            raise ValueError(f"state_vars contains duplicate columns: {duplicates}")
+        if "pool_price" in state_vars:
+            raise ValueError(
+                "'pool_price' must not be in state_vars: it is used for reward "
+                "calculation and must not be exposed as an observation."
+            )
+        required_columns = state_vars + ["pool_price"]
+        missing_columns = [name for name in required_columns if name not in data.columns]
+        if missing_columns:
+            raise ValueError(
+                f"Dataset '{data_file}' is missing required columns: {missing_columns}"
+            )
+        if data.empty:
+            raise ValueError(f"Dataset '{data_file}' contains no observations.")
 
         if num_wind_turbines != 0 or pv_capacity_mw != 0:
             data['re_power'] = np.nan
@@ -196,10 +218,43 @@ class BaseEnv(gym.Env):
                 raise ValueError(f'Passed num_wind_turbines = {num_wind_turbines} and pv_capacity = {pv_capacity_mw}, '
                                  f'but "wind_power" and/or "pv_power" columns not in data file.')
 
-        # Remove all columns except the 'Date' column that are not in the observation space
-        cols_to_keep = state_vars + ['pool_price', 'Date']
-        data.drop([i for i in data.columns if i not in cols_to_keep],
-          axis=1, inplace=True)
+        # Keep only selected state features and pool_price. The latter is
+        # retained internally for reward calculation, not returned in obs.
+        cols_to_keep = state_vars + ["pool_price"]
+        # Preserve the decision timestamp for causal forecast/MPC evaluation.
+        # It remains internal metadata and is never added to the observation.
+        if "timestamp" in data.columns:
+            cols_to_keep.append("timestamp")
+        if "Date" in data.columns:
+            cols_to_keep.append("Date")
+        data = data.loc[:, list(dict.fromkeys(cols_to_keep))].copy()
+        if "timestamp" in data.columns:
+            try:
+                data["timestamp"] = pd.to_datetime(
+                    data["timestamp"], format="mixed", dayfirst=True, errors="coerce"
+                )
+            except TypeError:  # compatibility with older pandas releases
+                data["timestamp"] = pd.to_datetime(
+                    data["timestamp"], dayfirst=True, errors="coerce"
+                )
+            if data["timestamp"].isna().any():
+                raise ValueError(
+                    f"Dataset '{data_file}' contains unparseable timestamps."
+                )
+            if data["timestamp"].duplicated().any():
+                raise ValueError(f"Dataset '{data_file}' contains duplicate timestamps.")
+
+        # Reject non-numeric or non-finite inputs before training starts.
+        for column in state_vars + ["pool_price"]:
+            data[column] = pd.to_numeric(data[column], errors="raise")
+        invalid_columns = [
+            column for column in state_vars + ["pool_price"]
+            if not np.isfinite(data[column].to_numpy(dtype=np.float64)).all()
+        ]
+        if invalid_columns:
+            raise ValueError(
+                f"Dataset '{data_file}' has NaN or infinite values in: {invalid_columns}"
+            )
 
         # Open demand file and add demand (in MW) to data file
         if demand_file is not None:

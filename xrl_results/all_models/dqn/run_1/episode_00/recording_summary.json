@@ -1,0 +1,22 @@
+{
+  "steps": 4416,
+  "total_reward": 14530.620459079742,
+  "mean_step_reward": 3.2904484735234925,
+  "observation_dimension": 119,
+  "observations_are_policy_inputs": true,
+  "tracked_fields": [
+    "actions",
+    "bes_energy_flows",
+    "degr_costs",
+    "e_balances",
+    "rewards",
+    "socs"
+  ],
+  "tracking_series_aligned": {
+    "soc": true,
+    "energy_flow": true,
+    "degradation_cost": true,
+    "tracked_reward": true,
+    "tracked_action": true
+  }
+}

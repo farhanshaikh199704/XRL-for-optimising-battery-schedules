@@ -1,0 +1,15 @@
+{
+  "agent": "ppo",
+  "run": 4,
+  "seed": 26,
+  "training_data": "/workspace/data/rl_classifier_augmented/rl_train_classifier_augmented.csv",
+  "validation_data": "/workspace/data/rl_classifier_augmented/rl_validation_2025H1_classifier_augmented.csv",
+  "test_data_used": false,
+  "training_rows": 21216,
+  "validation_rows": 4344,
+  "training_epochs": 20,
+  "total_timesteps": 424320,
+  "eval_freq": 21216,
+  "selected_checkpoint": "best_model.zip",
+  "selected_normalization": "vecnormalize_best.pkl"
+}

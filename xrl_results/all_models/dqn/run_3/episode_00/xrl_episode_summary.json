@@ -1,0 +1,127 @@
+{
+  "recording": {
+    "steps": 4416,
+    "total_reward": 7511.169687956572,
+    "mean_step_reward": 1.70089893296118,
+    "observation_dimension": 119,
+    "observations_are_policy_inputs": true,
+    "tracked_fields": [
+      "actions",
+      "bes_energy_flows",
+      "degr_costs",
+      "e_balances",
+      "rewards",
+      "socs"
+    ],
+    "tracking_series_aligned": {
+      "soc": true,
+      "energy_flow": true,
+      "degradation_cost": true,
+      "tracked_reward": true,
+      "tracked_action": true
+    }
+  },
+  "q1_top_features": [
+    {
+      "algorithm": "DQN",
+      "feature": "soc",
+      "mean_absolute_q_change": 0.1327337771654129,
+      "mean_q_vector_l2_change": 0.31216350197792053,
+      "greedy_action_change_rate": 0.34,
+      "n_observations": 2000,
+      "method": "permutation_q_value_sensitivity"
+    },
+    {
+      "algorithm": "DQN",
+      "feature": "sin_hour",
+      "mean_absolute_q_change": 0.04705241322517395,
+      "mean_q_vector_l2_change": 0.125693216919899,
+      "greedy_action_change_rate": 0.339,
+      "n_observations": 2000,
+      "method": "permutation_q_value_sensitivity"
+    },
+    {
+      "algorithm": "DQN",
+      "feature": "cos_hour",
+      "mean_absolute_q_change": 0.043684203177690506,
+      "mean_q_vector_l2_change": 0.1155291274189949,
+      "greedy_action_change_rate": 0.3175,
+      "n_observations": 2000,
+      "method": "permutation_q_value_sensitivity"
+    },
+    {
+      "algorithm": "DQN",
+      "feature": "Wind_offshore_t1",
+      "mean_absolute_q_change": 0.027242908254265785,
+      "mean_q_vector_l2_change": 0.06924091279506683,
+      "greedy_action_change_rate": 0.293,
+      "n_observations": 2000,
+      "method": "permutation_q_value_sensitivity"
+    },
+    {
+      "algorithm": "DQN",
+      "feature": "Solar_t1",
+      "mean_absolute_q_change": 0.026658078655600548,
+      "mean_q_vector_l2_change": 0.06749773770570755,
+      "greedy_action_change_rate": 0.205,
+      "n_observations": 2000,
+      "method": "permutation_q_value_sensitivity"
+    },
+    {
+      "algorithm": "DQN",
+      "feature": "sin_weekday",
+      "mean_absolute_q_change": 0.02652573771774769,
+      "mean_q_vector_l2_change": 0.06764495372772217,
+      "greedy_action_change_rate": 0.2525,
+      "n_observations": 2000,
+      "method": "permutation_q_value_sensitivity"
+    },
+    {
+      "algorithm": "DQN",
+      "feature": "cos_weekday",
+      "mean_absolute_q_change": 0.02643452398478985,
+      "mean_q_vector_l2_change": 0.06713178753852844,
+      "greedy_action_change_rate": 0.235,
+      "n_observations": 2000,
+      "method": "permutation_q_value_sensitivity"
+    },
+    {
+      "algorithm": "DQN",
+      "feature": "cos_month",
+      "mean_absolute_q_change": 0.026143765076994896,
+      "mean_q_vector_l2_change": 0.06807290762662888,
+      "greedy_action_change_rate": 0.262,
+      "n_observations": 2000,
+      "method": "permutation_q_value_sensitivity"
+    },
+    {
+      "algorithm": "DQN",
+      "feature": "Wind_onshore_t1",
+      "mean_absolute_q_change": 0.024396689608693123,
+      "mean_q_vector_l2_change": 0.06163768097758293,
+      "greedy_action_change_rate": 0.2425,
+      "n_observations": 2000,
+      "method": "permutation_q_value_sensitivity"
+    },
+    {
+      "algorithm": "DQN",
+      "feature": "Net_load_t1",
+      "mean_absolute_q_change": 0.019910311326384544,
+      "mean_q_vector_l2_change": 0.05192245915532112,
+      "greedy_action_change_rate": 0.233,
+      "n_observations": 2000,
+      "method": "permutation_q_value_sensitivity"
+    }
+  ],
+  "q2": {
+    "steps": 4416,
+    "total_reward": 7511.169687956572,
+    "mean_step_reward": 1.70089893296118,
+    "negative_reward_steps": 250,
+    "positive_reward_steps": 231,
+    "financial_components": [
+      "grid_cash_flow",
+      "degradation_cost"
+    ]
+  }
+}

@@ -41,7 +41,10 @@ class DiscreteActions(gym.ActionWrapper):
         :param act: An integer that represents the discrete action.
         :return: A numpy array that represents the continuous action.
         """
-        return np.array(self.disc_to_cont[act]).astype(self.env.action_space.dtype)
+        return np.asarray(
+            self.disc_to_cont[int(act)],
+            dtype=self.env.action_space.dtype
+            ).reshape(self.env.action_space.shape)
 
     def reverse_action(self, action):
         """

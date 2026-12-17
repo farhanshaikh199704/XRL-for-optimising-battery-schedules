@@ -1,0 +1,15 @@
+{
+  "model": "GA_MPC_TFT_p50",
+  "period": "H1_2025",
+  "split": "validation",
+  "steps": 4344,
+  "total_reward_eur": 10891.13420339235,
+  "reward_per_hour_eur": 2.507167173893267,
+  "total_abs_action": 2304.3989659294402,
+  "mean_abs_action": 0.5304785833170903,
+  "population_size": 40,
+  "generations": 20,
+  "horizon_hours": 24,
+  "seed": 22,
+  "elapsed_minutes": 152.28872920274733
+}

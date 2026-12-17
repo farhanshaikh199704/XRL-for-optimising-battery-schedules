@@ -1,0 +1,10 @@
+{
+  "period": "H2_2025",
+  "hours_completed": 4416,
+  "total_realised_reward": -159635.50509417802,
+  "mean_hourly_reward": -36.14934445067437,
+  "tft_forecast_hours": 93630,
+  "fallback_forecast_hours": 12354,
+  "total_optimiser_evaluations": 211968,
+  "elapsed_minutes": 1.381577735367076
+}

@@ -1,0 +1,137 @@
+{
+  "recording": {
+    "steps": 4416,
+    "total_reward": 1399.1065427064896,
+    "mean_step_reward": 0.31682666275056376,
+    "observation_dimension": 21,
+    "observations_are_policy_inputs": true,
+    "tracked_fields": [
+      "actions",
+      "bes_energy_flows",
+      "degr_costs",
+      "e_balances",
+      "rewards",
+      "socs"
+    ],
+    "tracking_series_aligned": {
+      "soc": true,
+      "energy_flow": true,
+      "degradation_cost": true,
+      "tracked_reward": true,
+      "tracked_action": true
+    }
+  },
+  "q1_top_features": [
+    {
+      "algorithm": "PPO",
+      "feature": "soc",
+      "mean_deterministic_action_change": 0.3819577097892761,
+      "mean_policy_mean_change": 0.7568435668945312,
+      "mean_absolute_value_change": 0.03720816224813461,
+      "n_observations": 512,
+      "method": "permutation_policy_value_sensitivity",
+      "mean_policy_std_change": 0.0
+    },
+    {
+      "algorithm": "PPO",
+      "feature": "DAM_IDM_spread_t1",
+      "mean_deterministic_action_change": 0.028731152415275574,
+      "mean_policy_mean_change": 0.2556465268135071,
+      "mean_absolute_value_change": 0.003396471031010151,
+      "n_observations": 512,
+      "method": "permutation_policy_value_sensitivity",
+      "mean_policy_std_change": 0.0
+    },
+    {
+      "algorithm": "PPO",
+      "feature": "Solar_t1",
+      "mean_deterministic_action_change": 0.028667818754911423,
+      "mean_policy_mean_change": 0.26024115085601807,
+      "mean_absolute_value_change": 0.007830057293176651,
+      "n_observations": 512,
+      "method": "permutation_policy_value_sensitivity",
+      "mean_policy_std_change": 0.0
+    },
+    {
+      "algorithm": "PPO",
+      "feature": "cos_hour",
+      "mean_deterministic_action_change": 0.026220861822366714,
+      "mean_policy_mean_change": 0.18546178936958313,
+      "mean_absolute_value_change": 0.012248045764863491,
+      "n_observations": 512,
+      "method": "permutation_policy_value_sensitivity",
+      "mean_policy_std_change": 0.0
+    },
+    {
+      "algorithm": "PPO",
+      "feature": "Residual_load_t1",
+      "mean_deterministic_action_change": 0.023853303864598274,
+      "mean_policy_mean_change": 0.3162347376346588,
+      "mean_absolute_value_change": 0.029418058693408966,
+      "n_observations": 512,
+      "method": "permutation_policy_value_sensitivity",
+      "mean_policy_std_change": 0.0
+    },
+    {
+      "algorithm": "PPO",
+      "feature": "Wind_offshore_t1",
+      "mean_deterministic_action_change": 0.01440251525491476,
+      "mean_policy_mean_change": 0.1393774151802063,
+      "mean_absolute_value_change": 0.009913263842463493,
+      "n_observations": 512,
+      "method": "permutation_policy_value_sensitivity",
+      "mean_policy_std_change": 0.0
+    },
+    {
+      "algorithm": "PPO",
+      "feature": "IDM_t1",
+      "mean_deterministic_action_change": 0.013203589245676994,
+      "mean_policy_mean_change": 0.095578134059906,
+      "mean_absolute_value_change": 0.005225665867328644,
+      "n_observations": 512,
+      "method": "permutation_policy_value_sensitivity",
+      "mean_policy_std_change": 0.0
+    },
+    {
+      "algorithm": "PPO",
+      "feature": "Wind_onshore_t1",
+      "mean_deterministic_action_change": 0.012976390309631824,
+      "mean_policy_mean_change": 0.14466118812561035,
+      "mean_absolute_value_change": 0.008185475133359432,
+      "n_observations": 512,
+      "method": "permutation_policy_value_sensitivity",
+      "mean_policy_std_change": 0.0
+    },
+    {
+      "algorithm": "PPO",
+      "feature": "cos_month",
+      "mean_deterministic_action_change": 0.012022266164422035,
+      "mean_policy_mean_change": 0.11692994087934494,
+      "mean_absolute_value_change": 0.0135596739128232,
+      "n_observations": 512,
+      "method": "permutation_policy_value_sensitivity",
+      "mean_policy_std_change": 0.0
+    },
+    {
+      "algorithm": "PPO",
+      "feature": "DAM_t1",
+      "mean_deterministic_action_change": 0.011500706896185875,
+      "mean_policy_mean_change": 0.09270303696393967,
+      "mean_absolute_value_change": 0.001733262906782329,
+      "n_observations": 512,
+      "method": "permutation_policy_value_sensitivity",
+      "mean_policy_std_change": 0.0
+    }
+  ],
+  "q2": {
+    "steps": 4416,
+    "total_reward": 1399.1065427064896,
+    "mean_step_reward": 0.31682666275056376,
+    "negative_reward_steps": 8,
+    "positive_reward_steps": 10,
+    "financial_components": [
+      "grid_cash_flow",
+      "degradation_cost"
+    ]
+  }
+}

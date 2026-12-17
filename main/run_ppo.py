@@ -40,15 +40,18 @@ import json
 from typing import Any
 
 from envs.environments import FreeBatteryEnv
-from envs.env_params import de_bat_ppo, de_bat_ppo_tft
+from envs.env_params import de_bat_ppo, de_bat_ppo_tft, de_bat_ppo_tft_classifier, get_rl_env_config
 from utils.net_design import activation_fn_dict, net_arch_dict
 from utils.scheduler import linear_schedule
-from utils.utilities import create_stats_file, src_dir
+from utils.utilities import src_dir
 from train.train import train_rl_agent
+from train.cli import configure_training_cli
 
 # ── ENVIRONMENT ───────────────────────────────────────────────────────────────
 ENV = FreeBatteryEnv
-ENV_KWARGS = de_bat_ppo  # swap to de_bat_ppo_tft for TFT condition
+ENV_KWARGS = de_bat_ppo_tft_classifier  # TFT + classifier condition
+TRAIN_ENV_KWARGS = get_rl_env_config(ENV_KWARGS, split='train')
+VALIDATION_ENV_KWARGS = get_rl_env_config(ENV_KWARGS, split='validation')
 # FIXED: was al4_bat_ea (Alberta) — now correctly points to German env
 
 # ── LOGGING ───────────────────────────────────────────────────────────────────
@@ -68,7 +71,7 @@ DISCRETE_ACTIONS = None
 # ── EXPERIMENT PARAMS ─────────────────────────────────────────────────────────
 EXP_PARAMS = {
     'n_runs': 5,
-    'n_episodes': 50,
+    'n_episodes': 20,
     'seed': 22,
     # Environment
     'flatten_obs': True,
@@ -77,7 +80,7 @@ EXP_PARAMS = {
     'norm_reward': True,
     # Evaluation
     'eval_while_training': True,
-    'eval_freq': 8760 * 1,
+    'eval_freq': None,  # default: once per complete training-data pass
     # Forecasts — TFT wired via ENV_KWARGS['tft_24h'], never via forecasts=
     'perfect_forecasts': None,
     'forecasts': None,
@@ -128,7 +131,7 @@ RL_PARAMS: dict[str, Any] = {
         'net_arch': 'small',            # [128, 128] — paper best DE
         'activation_fn': 'tanh',        # paper best DE: tanh
         'ortho_init': False,            # paper best DE: False (was True)
-        'squash_output': True,          # paper best DE: True (was False)
+        'squash_output': False,          # paper best DE: True (was False)
         'share_features_extractor': True,  # paper best DE: True
     },
 }
@@ -140,49 +143,66 @@ RL_PARAMS: dict[str, Any] = {
 #   low SOC             : weight=476
 # Implementation: requires reward wrappers in make_env.py or wrappers.py.
 # Documented here for reference — wire into reward shaping when ready.
-REWARD_PENALTIES = {
+PAPER_REWARD_PENALTIES = {
     'inactivity_patience': 143,
     'inactivity_weight': 28,
     'action_correction_weight': 255,
     'soc_penalty_weight': 476,
 }
+REWARD_PENALTIES = None  # disabled until a validated reward wrapper is implemented
 
-# ── SAVE CONFIG ───────────────────────────────────────────────────────────────
-if SAVE_PATH is not None:
-    os.makedirs(SAVE_PATH, exist_ok=True)
-    with open(os.path.join(SAVE_PATH, 'inputs.json'), 'w') as f:
-        json.dump({
-            'DISCRETE_ACTIONS': str(DISCRETE_ACTIONS),
-            'EXP_PARAMS': EXP_PARAMS,
-            'RL_PARAMS': str(RL_PARAMS),
-            'PLANT_PARAMS': ENV_KWARGS,
-            'REWARD_PENALTIES': REWARD_PENALTIES,
-            'source': 'Sage & Zhao (2025) J. Energy Storage Table C.6 DE-LF/REU',
-        }, f)
+def main(argv=None):
+    global RUN_NAME, SAVE_PATH
+    RUN_NAME = configure_training_cli(EXP_PARAMS, RUN_NAME, argv=argv)
+    SAVE_PATH = (
+        os.path.join(src_dir, 'log', ENV_KWARGS['env_name'], 'ppo', 'run', RUN_NAME)
+        if CREATE_LOG else None
+    )
+    # ── SAVE CONFIG ───────────────────────────────────────────────────────────────
+    if SAVE_PATH is not None:
+        os.makedirs(SAVE_PATH, exist_ok=True)
+        with open(os.path.join(SAVE_PATH, 'inputs.json'), 'w') as f:
+            json.dump({
+                'DISCRETE_ACTIONS': str(DISCRETE_ACTIONS),
+                'EXP_PARAMS': EXP_PARAMS,
+                'RL_PARAMS': str(RL_PARAMS),
+                'PLANT_PARAMS': TRAIN_ENV_KWARGS,
+                'TRAIN_DATA': TRAIN_ENV_KWARGS['data_file'],
+                'VALIDATION_DATA': VALIDATION_ENV_KWARGS['data_file'],
+                'PAPER_REWARD_PENALTIES_REFERENCE_ONLY': PAPER_REWARD_PENALTIES,
+                'REWARD_PENALTIES_APPLIED': False,
+                'REWARD_PENALTIES': REWARD_PENALTIES,
+                'source': 'Sage & Zhao (2025) J. Energy Storage Table C.6 DE-LF/REU',
+            }, f)
 
-# ── RESOLVE NET ARCH AND ACTIVATION ──────────────────────────────────────────
-RL_PARAMS['policy_kwargs']['net_arch'] = (
-    net_arch_dict[RL_PARAMS['policy_kwargs']['net_arch']]
-)
-RL_PARAMS['policy_kwargs']['activation_fn'] = (
-    activation_fn_dict[RL_PARAMS['policy_kwargs']['activation_fn']]
-)
-
-# ── TRAINING LOOP ─────────────────────────────────────────────────────────────
-for run in range(EXP_PARAMS['n_runs']):
-    train_rl_agent(
-        agent='ppo',
-        run=run,
-        path=SAVE_PATH,
-        exp_params=EXP_PARAMS,
-        env_id=ENV,
-        env_kwargs=ENV_KWARGS,
-        discrete_actions=DISCRETE_ACTIONS,
-        rl_params=RL_PARAMS,
-        verbose=VERBOSE,
-        logger_type=LOGGER_TYPE,
+    # ── RESOLVE NET ARCH AND ACTIVATION ──────────────────────────────────────────
+    RL_PARAMS['policy_kwargs']['net_arch'] = (
+        net_arch_dict[RL_PARAMS['policy_kwargs']['net_arch']]
+    )
+    RL_PARAMS['policy_kwargs']['activation_fn'] = (
+        activation_fn_dict[RL_PARAMS['policy_kwargs']['activation_fn']]
     )
 
-# ── AGGREGATE STATISTICS ──────────────────────────────────────────────────────
-if CREATE_LOG and EXP_PARAMS['n_runs'] > 1:
-    create_stats_file(SAVE_PATH, EXP_PARAMS)
+    # ── TRAINING LOOP ─────────────────────────────────────────────────────────────
+    for run in range(EXP_PARAMS['n_runs']):
+        train_rl_agent(
+            agent='ppo',
+            run=run,
+            path=SAVE_PATH,
+            exp_params=EXP_PARAMS,
+            env_id=ENV,
+            env_kwargs=TRAIN_ENV_KWARGS,
+            validation_env_kwargs=VALIDATION_ENV_KWARGS,
+            discrete_actions=DISCRETE_ACTIONS,
+            rl_params=RL_PARAMS,
+            verbose=VERBOSE,
+            logger_type=LOGGER_TYPE,
+        )
+
+    # ── AGGREGATE STATISTICS ──────────────────────────────────────────────────────
+    # Per-run validation_output.json and run_metadata.json are the authoritative results.
+    # Aggregate these after all runs; the legacy create_stats_file assumed 8,760h epochs.
+
+
+if __name__ == '__main__':
+    main()

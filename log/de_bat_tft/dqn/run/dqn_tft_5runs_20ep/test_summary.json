@@ -1,0 +1,9 @@
+{
+  "condition": "DQN + TFT (117D)",
+  "runs": 5,
+  "mean_test_reward": 11512.055538600001,
+  "sample_std_test_reward": 3061.5895181920355,
+  "median_test_reward": 10972.91732,
+  "min_test_reward": 7709.280202,
+  "max_test_reward": 15583.546998
+}

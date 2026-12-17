@@ -1,0 +1,38 @@
+{
+  "algorithm": "SAC",
+  "EXP_PARAMS": {
+    "n_runs": 5,
+    "n_episodes": 20,
+    "seed": 22,
+    "flatten_obs": true,
+    "norm_obs": true,
+    "norm_reward": true,
+    "eval_while_training": true,
+    "eval_freq": null,
+    "perfect_forecasts": null,
+    "forecasts": null,
+    "use_demonstrations": false
+  },
+  "RL_PARAMS": {
+    "policy": "MlpPolicy",
+    "learning_rate": 0.0003,
+    "buffer_size": 500000,
+    "learning_starts": 1000,
+    "batch_size": 256,
+    "tau": 0.005,
+    "gamma": 0.99,
+    "train_freq": 1,
+    "gradient_steps": 1,
+    "ent_coef": "auto",
+    "target_update_interval": 1,
+    "use_sde": false,
+    "policy_kwargs": {
+      "net_arch": "small",
+      "activation_fn": "relu"
+    }
+  },
+  "TRAIN_DATA": "/workspace/data/rl_classifier_augmented/rl_train_classifier_augmented.csv",
+  "VALIDATION_DATA": "/workspace/data/rl_classifier_augmented/rl_validation_2025H1_classifier_augmented.csv",
+  "action_space": "continuous Box",
+  "hyperparameter_status": "explicit baseline; validate before tuning"
+}

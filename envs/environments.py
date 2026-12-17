@@ -66,15 +66,29 @@ class FreeBatteryEnv(BatteryBaseEnv):
                          )
 
         self.data_file = data_file
-        self.state_vars = state_vars
+        self.state_vars = list(state_vars)
         self.debug = debug
+
+        reserved_names = {"soc", "pool_price", "tft_forecasts"}
+        conflicts = sorted(reserved_names.intersection(self.state_vars))
+        if conflicts:
+            raise ValueError(f"state_vars contains reserved names: {conflicts}")
+        if len(self.state_vars) != len(set(self.state_vars)):
+            raise ValueError("state_vars must not contain duplicate names.")
 
         # TFT Forecaster
         self.tft_forecaster=None
 
         if tft_24h is not None:
+            # Legacy runtime-forecast mode. Do not combine it with precomputed
+            # TFT columns already selected in state_vars.
+            if any(name.startswith("TFT_") for name in self.state_vars):
+                raise ValueError(
+                    "tft_24h cannot be set when state_vars already contains "
+                    "precomputed TFT columns; choose one TFT feature source."
+                )
             from forecasters.tft_forecaster import TFTForecaster
-            self.tft_forecaster=TFTForecaster(
+            self.tft_forecaster = TFTForecaster(
                 checkpoint_path=tft_24h,
                 csv_path=data_file
             )
@@ -92,63 +106,103 @@ class FreeBatteryEnv(BatteryBaseEnv):
                 'soc': spaces.Box(low=0, high=1, shape=(1,)),
             }
         )
-        for clm in self.state_vars:  # add variables from data file to observation space
-            low, high = self.data[clm].min(), self.data[clm].max()
-            self.observation_space[clm] = spaces.Box(low=low, high=high, shape=(1,))
+        for clm in self.state_vars:  # add selected CSV columns to observation space
+            low = float(self.data[clm].min())
+            high = float(self.data[clm].max())
+            self.observation_space[clm] = spaces.Box(
+                low=low, high=high, shape=(1,), dtype=self.precision["float"]
+            )
         
         # ── ADD TFT DIMS TO OBS SPACE IF ACTIVE ──────────────────
         if self.tft_forecaster is not None:
-            self.observation_space['tft_forecasts'] = spaces.Box(
-                low=-1000, high=2000, shape=(96,), dtype=np.float32
+            self.observation_space["tft_forecasts"] = spaces.Box(
+                low=-1000, high=2000, shape=(96,), dtype=self.precision["float"]
             )
 
         # DEFINE ACTION SPACE
         self.action_space = spaces.Box(low=-1.0, high=1.0, shape=(1,), dtype=self.precision['float'])
 
+    def _reward_from_transition(self, energy_flow: float, degradation_cost: float,
+                                pool_price: float) -> tuple[float, float]:
+        """Shared market/reward calculation for live and simulated transitions."""
+        grid_cash_flow = float(self.grid.get_grid_interaction(
+            e_flow=float(energy_flow), pool_price=float(pool_price)
+        ))
+        reward = grid_cash_flow - float(degradation_cost)
+        if not np.isfinite(reward):
+            raise ValueError(f"Calculated reward is not finite: {reward}")
+        return grid_cash_flow, float(reward)
+
+    def simulate_transition(self, current_soc: float, action: float,
+                            pool_price: float, avail_power: float = np.inf) -> dict:
+        """Simulate one candidate action without mutating the live environment.
+
+        The caller supplies the price explicitly. For an operational benchmark,
+        pass only information available at the decision time (e.g. a forecast),
+        not realised future market prices. Realised prices belong in live
+        evaluation/reward calculation, not candidate optimisation.
+
+        Returns a dict containing next_soc, energy_flow, degradation_cost,
+        grid_cash_flow, and reward. No environment/storage state, counters, or
+        trackers are changed.
+        """
+        next_soc, energy_flow, degradation_cost = self.storage.simulate_step(
+            current_soc=current_soc,
+            action=action,
+            avail_power=avail_power,
+        )
+        grid_cash_flow, reward = self._reward_from_transition(
+            energy_flow=energy_flow,
+            degradation_cost=degradation_cost,
+            pool_price=pool_price,
+        )
+        return {
+            "next_soc": next_soc,
+            "energy_flow": energy_flow,
+            "degradation_cost": degradation_cost,
+            "grid_cash_flow": grid_cash_flow,
+            "reward": reward,
+        }
+
     def step(self, action: np.array):
-        """
-        Runs one timestep of the environment's dynamics.
+        """Apply one action to the live battery and advance the environment."""
+        if self.count >= len(self.data):
+            raise RuntimeError("step() called after episode termination; call reset().")
 
-        :param action: A numpy array that represents the action to take.
-        :return: A tuple of (observation, reward, terminated, truncated, info).
-        """
-        action = action.astype(self.precision["float"])
-        self._action_checker(action)  # Check for bounds and NaNs
+        action = np.asarray(action, dtype=self.precision["float"])
+        self._action_checker(action)
+        if action.shape != (1,):
+            raise ValueError(f"Expected action shape (1,), got {action.shape}.")
 
-        # Conduct one step with the storage model
-        self.storage_flow, bat_degr_cost = self.storage.step(action=action[0], avail_power=np.inf)
-
-        # Compute sales of electricity
-        pool_price = float(self.data.iloc[self.count]['pool_price'])
-        e_sales = self.grid.get_grid_interaction(e_flow=self.storage_flow, pool_price=pool_price)
-        # Subtract battery degradation cost
-        reward = e_sales - bat_degr_cost
-
-        if np.isnan(reward):
-            raise ValueError('Reward is NAN!')
+        pool_price = float(self.data.iloc[self.count]["pool_price"])
+        self.storage_flow, bat_degr_cost = self.storage.step(
+            action=float(action[0]), avail_power=np.inf
+        )
+        e_sales, reward = self._reward_from_transition(
+            energy_flow=self.storage_flow,
+            degradation_cost=bat_degr_cost,
+            pool_price=pool_price,
+        )
 
         if self.debug:
-            print('#####################################')
-            print(f'Time-step: {self.count}')
-            print(f'\tObservation: {self.obs}')
-            print(f'\tAction: {action} (Battery)')
-            print(f'\tStorage flow: {round(self.storage_flow, 3)} | '
-                  f'\tDegradation cost: {round(bat_degr_cost, 3)}')
-            print(f'\tGrid sales: {round(e_sales, 3)} | '      
-                  f'\tReward: {round(reward, 3)}')
+            print("#####################################")
+            print(f"Time-step: {self.count}")
+            print(f"\tObservation: {self.obs}")
+            print(f"\tAction: {action} (Battery)")
+            print(f"\tStorage flow: {self.storage_flow:.3f} | ")
+            print(f"\tDegradation cost: {bat_degr_cost:.3f}")
+            print(f"\tGrid sales: {e_sales:.3f} | Reward: {reward:.3f}")
             print()
-
 
         if self.tracking:
             self._tracking(
-                action=list(map(lambda x: round(float(x), 3), action.tolist())),  # Convert to list of rounded floats
+                action=[round(float(x), 3) for x in action.tolist()],
                 reward=round(reward, 3),
             )
 
         self.count += 1
         next_obs, done = self._get_obs()
-
-        return next_obs, reward, done, False, self._get_info()  # False for truncated
+        return next_obs, reward, done, False, self._get_info()
 
     def _get_obs(self):
         """
@@ -156,7 +210,7 @@ class FreeBatteryEnv(BatteryBaseEnv):
 
         :return: A tuple of (observation, done).
         """
-        if self.count == self.data.shape[0]:  # Check termination
+        if self.count >= self.data.shape[0]:  # Check termination
             self.env_log = self._get_episode_info()
             return self.obs, True
 
@@ -168,9 +222,19 @@ class FreeBatteryEnv(BatteryBaseEnv):
             obs[i] = np.array([row[i]], dtype=self.precision["float"])
 
         if self.tft_forecaster is not None:
-            obs['tft_forecasts']=self.tft_forecaster.build_state_extension(
-                current_time_idx=self.count
+            forecasts = np.asarray(
+                self.tft_forecaster.build_state_extension(
+                    current_time_idx=self.count
+                ),
+                dtype=self.precision["float"]
             )
+            if forecasts.shape != (96,):
+                raise ValueError(
+                    f"TFT state extension must have shape (96,), got {forecasts.shape}."
+                )
+            if not np.isfinite(forecasts).all():
+                raise ValueError("TFT state extension contains NaN or infinite values.")
+            obs["tft_forecasts"] = forecasts
 
         self.obs = obs
         return obs, False

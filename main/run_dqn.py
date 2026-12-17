@@ -32,15 +32,18 @@ from typing import Any
 import numpy as np
 
 from envs.environments import FreeBatteryEnv
-from envs.env_params import de_bat_baseline, de_bat_tft
+from envs.env_params import de_bat_baseline, de_bat_tft, de_bat_tft_classifier, get_rl_env_config
 from utils.net_design import activation_fn_dict, net_arch_dict
 from utils.scheduler import linear_schedule
-from utils.utilities import create_stats_file, src_dir
+from utils.utilities import src_dir
 from train.train import train_rl_agent
+from train.cli import configure_training_cli
 
 # ── ENVIRONMENT ───────────────────────────────────────────────────────────────
 ENV = FreeBatteryEnv
-ENV_KWARGS = de_bat_baseline  # swap to de_bat_tft for TFT condition
+ENV_KWARGS = de_bat_tft_classifier  # TFT + classifier condition
+TRAIN_ENV_KWARGS = get_rl_env_config(ENV_KWARGS, split='train')
+VALIDATION_ENV_KWARGS = get_rl_env_config(ENV_KWARGS, split='validation')
 
 # ── LOGGING ───────────────────────────────────────────────────────────────────
 CREATE_LOG = True
@@ -66,7 +69,7 @@ DISCRETE_ACTIONS = [
 # ── EXPERIMENT PARAMS ─────────────────────────────────────────────────────────
 EXP_PARAMS = {
     'n_runs': 5,
-    'n_episodes': 50,
+    'n_episodes': 20,
     'seed': 22,
     # Environment
     'flatten_obs': True,
@@ -75,12 +78,12 @@ EXP_PARAMS = {
     'norm_reward': True,
     # Evaluation
     'eval_while_training': True,
-    'eval_freq': 8760 * 1,
+    'eval_freq': None,  # default: once per complete training-data pass
     # Forecasts (TFT wired via env_kwargs, not here)
     'perfect_forecasts': None,
     'forecasts': None,
     # Rule-based demonstrations (DQNfD — Algorithm 1, Sage et al. 2023)
-    'use_demonstrations': True,
+    'use_demonstrations': False,  # DQNfD prefill is not implemented; disabled explicitly
     'demo_breakeven': 47.3,   # EUR/MWh — matches GERMAN_BATTERY capex/efficiency
 }
 
@@ -133,44 +136,60 @@ RL_PARAMS: dict[str, Any] = {
 # Implementation note: this requires a reward wrapper — add to make_env.py
 # or apply directly in FreeBatteryEnv.step() with a training flag.
 # For now, documented here for reference — wire into wrappers.py when ready.
-SOC_PENALTY_WEIGHT = 250  # EUR equivalent weight; paper range 0–1000
+SOC_PENALTY_WEIGHT = None  # disabled: no SOC-penalty wrapper is implemented
 
-# ── SAVE CONFIG ───────────────────────────────────────────────────────────────
-if SAVE_PATH is not None:
-    os.makedirs(SAVE_PATH, exist_ok=True)
-    with open(os.path.join(SAVE_PATH, 'inputs.json'), 'w') as f:
-        json.dump({
-            'DISCRETE_ACTIONS': str(DISCRETE_ACTIONS),
-            'EXP_PARAMS': EXP_PARAMS,
-            'RL_PARAMS': str(RL_PARAMS),
-            'PLANT_PARAMS': ENV_KWARGS,
-            'SOC_PENALTY_WEIGHT': SOC_PENALTY_WEIGHT,
-            'source': 'Sage & Zhao (2025) J. Energy Storage Table C.7 DE-LF/REU',
-        }, f)  # noqa: E501
+def main(argv=None):
+    global RUN_NAME, SAVE_PATH
+    RUN_NAME = configure_training_cli(EXP_PARAMS, RUN_NAME, argv=argv)
+    SAVE_PATH = (
+        os.path.join(src_dir, 'log', ENV_KWARGS['env_name'], 'dqn', 'run', RUN_NAME)
+        if CREATE_LOG else None
+    )
+    # ── SAVE CONFIG ───────────────────────────────────────────────────────────────
+    if SAVE_PATH is not None:
+        os.makedirs(SAVE_PATH, exist_ok=True)
+        with open(os.path.join(SAVE_PATH, 'inputs.json'), 'w') as f:
+            json.dump({
+                'DISCRETE_ACTIONS': str(DISCRETE_ACTIONS),
+                'EXP_PARAMS': EXP_PARAMS,
+                'RL_PARAMS': str(RL_PARAMS),
+                'PLANT_PARAMS': TRAIN_ENV_KWARGS,
+                'TRAIN_DATA': TRAIN_ENV_KWARGS['data_file'],
+                'VALIDATION_DATA': VALIDATION_ENV_KWARGS['data_file'],
+                'DEMONSTRATIONS_APPLIED': False,
+                'SOC_PENALTY_APPLIED': False,
+                'SOC_PENALTY_WEIGHT': SOC_PENALTY_WEIGHT,
+                'source': 'Sage & Zhao (2025) J. Energy Storage Table C.7 DE-LF/REU',
+            }, f)  # noqa: E501
 
-# ── RESOLVE NET ARCH AND ACTIVATION ──────────────────────────────────────────
-RL_PARAMS['policy_kwargs']['net_arch'] = (
-    net_arch_dict[RL_PARAMS['policy_kwargs']['net_arch']]['qf']
-)
-RL_PARAMS['policy_kwargs']['activation_fn'] = (
-    activation_fn_dict[RL_PARAMS['policy_kwargs']['activation_fn']]
-)
-
-# ── TRAINING LOOP ─────────────────────────────────────────────────────────────
-for run in range(EXP_PARAMS['n_runs']):
-    train_rl_agent(
-        agent='dqn',
-        run=run,
-        path=SAVE_PATH,
-        exp_params=EXP_PARAMS,
-        env_id=ENV,
-        env_kwargs=ENV_KWARGS,
-        discrete_actions=DISCRETE_ACTIONS,
-        rl_params=RL_PARAMS,
-        verbose=VERBOSE,
-        logger_type=LOGGER_TYPE,
+    # ── RESOLVE NET ARCH AND ACTIVATION ──────────────────────────────────────────
+    RL_PARAMS['policy_kwargs']['net_arch'] = (
+        net_arch_dict[RL_PARAMS['policy_kwargs']['net_arch']]['qf']
+    )
+    RL_PARAMS['policy_kwargs']['activation_fn'] = (
+        activation_fn_dict[RL_PARAMS['policy_kwargs']['activation_fn']]
     )
 
-# ── AGGREGATE STATISTICS ──────────────────────────────────────────────────────
-if CREATE_LOG and EXP_PARAMS['n_runs'] > 1:
-    create_stats_file(SAVE_PATH, EXP_PARAMS)
+    # ── TRAINING LOOP ─────────────────────────────────────────────────────────────
+    for run in range(EXP_PARAMS['n_runs']):
+        train_rl_agent(
+            agent='dqn',
+            run=run,
+            path=SAVE_PATH,
+            exp_params=EXP_PARAMS,
+            env_id=ENV,
+            env_kwargs=TRAIN_ENV_KWARGS,
+            validation_env_kwargs=VALIDATION_ENV_KWARGS,
+            discrete_actions=DISCRETE_ACTIONS,
+            rl_params=RL_PARAMS,
+            verbose=VERBOSE,
+            logger_type=LOGGER_TYPE,
+        )
+
+    # ── AGGREGATE STATISTICS ──────────────────────────────────────────────────────
+    # Per-run validation_output.json and run_metadata.json are the authoritative results.
+    # Aggregate these after all runs; the legacy create_stats_file assumed 8,760h epochs.
+
+
+if __name__ == '__main__':
+    main()

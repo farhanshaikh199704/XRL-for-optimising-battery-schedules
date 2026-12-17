@@ -1,0 +1,11 @@
+{
+  "steps":4416,
+  "total_reward":443.4601593018,
+  "mean_step_reward":0.1004212317,
+  "negative_reward_steps":7,
+  "positive_reward_steps":9,
+  "financial_components":[
+    "grid_cash_flow",
+    "degradation_cost"
+  ]
+}

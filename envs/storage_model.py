@@ -96,53 +96,81 @@ class BESS:
         self.energy_flows = []  # tracks energy flows from plant view
         self.degr_costs = []  # tracks degradation cost
 
+    def simulate_step(self, current_soc: float, action: float,
+                      avail_power: float = np.inf) -> Tuple[float, float, float]:
+        """Evaluate one battery transition without changing live state or trackers.
+
+        Args:
+            current_soc: Starting SOC as a fraction of total capacity.
+            action: Normalised battery command in [-1, 1] (negative charges).
+            avail_power: Available charging power in MW.
+
+        Returns:
+            (next_soc, energy_flow, degradation_cost). This method is pure:
+            it does not modify SOC, counters, or tracking lists.
+        """
+        current_soc = float(current_soc)
+        action = float(action)
+        avail_power = float(avail_power)
+        if not np.isfinite(current_soc) or not self.min_soc <= current_soc <= self.max_soc:
+            raise ValueError(f"current_soc must be finite and within [{self.min_soc}, {self.max_soc}].")
+        if not np.isfinite(action) or not -1.0 <= action <= 1.0:
+            raise ValueError(f"action must be finite and within [-1, 1], got {action}.")
+        if np.isnan(avail_power) or avail_power < 0:
+            raise ValueError("avail_power must be non-negative and not NaN.")
+
+        # Match the live transition exactly: self-discharge occurs before dispatch.
+        soc_after_self_discharge = current_soc * (1.0 - self.self_discharge)
+        if action > 0.0:
+            requested_energy = self.max_discharge_rate * action * self.resolution_h
+            next_soc = max(
+                soc_after_self_discharge - requested_energy / self.total_cap,
+                self.min_soc,
+            )
+            energy_flow = ((soc_after_self_discharge - next_soc)
+                           * self.discharge_eff * self.aux_equip_eff * self.total_cap)
+        elif action < 0.0:
+            charge_power = min(self.max_charge_rate * (-action), avail_power)
+            available_energy = charge_power * self.resolution_h
+            next_soc = min(
+                soc_after_self_discharge
+                + (available_energy * self.charge_eff * self.aux_equip_eff) / self.total_cap,
+                self.max_soc,
+            )
+            efficiency = self.charge_eff * self.aux_equip_eff
+            energy_flow = ((soc_after_self_discharge - next_soc)
+                           * self.total_cap / efficiency)
+        else:
+            next_soc = soc_after_self_discharge
+            energy_flow = 0.0
+
+        degradation_cost = self._degradation_cost_for_transition(
+            next_soc=next_soc, previous_soc=current_soc
+        )
+        return float(next_soc), float(energy_flow), float(degradation_cost)
+
+    def _degradation_cost_for_transition(self, next_soc: float, previous_soc: float) -> float:
+        """Hook for subclasses with degradation; base BESS has no degradation."""
+        return 0.0
+
     def step(self, action: float, avail_power: float) -> Tuple[float, float]:
-        """
-        Conducts one step with the storage.
-
-        :param action: A float that represents the range(-1,1) used to charge or discharge the storage, negative sign
-        for charge.
-        :param avail_power: A float that represents the max. power available for charging (MW).
-        :return: A tuple of two floats that represent the energy flow and the degradation cost.
-        """
-        assert avail_power >= 0, "Available power must be non-negative!"
-        assert -1 <= action <= 1, f"Action out of bounds [-1, 1]. Action passed: {action}"
-        energy_flow = self._soc_change(action, avail_power)
-        degr_cost = 0
-
+        """Apply one transition to the live battery and update trackers."""
+        next_soc, energy_flow, degr_cost = self.simulate_step(
+            current_soc=self.soc, action=action, avail_power=avail_power
+        )
+        self.soc = next_soc
         if self.tracking:
             self._tracking(energy_flow, degr_cost)
-
         self.count += 1
-
         return energy_flow, degr_cost
 
     def _soc_change(self, action: float, avail_power: float) -> float:
-        """
-        Changes SOC according to action, i.e., either charging, discharging, or keeping unchanged.
-
-        :param action: A float that represents the range(-1,1) used to charge or discharge the storage, negative sign
-        for charge.
-        :param avail_power: A float that represents the max. power available for charging (MW).
-        :return: A float that represents the energy flow (negative value for charging / positive value for discharging).
-        """
-        if action > 1 or action < -1:
-            warnings.warn('WARNING: Storage charge rates outside interval (-1,1) !')
-
-        # Self discharge of storage
-        self.soc = self.soc * (1 - self.self_discharge)
-
-        # Convert action into charge/discharge rate and get energy flow (variable for actual energy exchange)
-        if action > 0:  # discharge, battery gives energy
-            rate = self.max_discharge_rate * action
-            energy_flow = self._discharge(rate)
-        elif action < 0:  # charge, battery takes energy
-            rate = self.max_charge_rate * action
-            energy_flow = self._charge(rate, avail_power)
-        else:
-            energy_flow = 0
-
-        return energy_flow  # negative value for charging / positive value for discharging
+        """Backward-compatible mutating SOC transition helper."""
+        next_soc, energy_flow, _ = self.simulate_step(
+            current_soc=self.soc, action=action, avail_power=avail_power
+        )
+        self.soc = next_soc
+        return energy_flow
 
     def _charge(self, rate: float, avail_power: float) -> float:
         """
@@ -219,7 +247,7 @@ class BESS:
         elif self.init_strategy == 'half':
             self.init_soc = 0.5
         elif self.init_strategy == 'random':
-            self.init_soc = rng.integers(0, self.total_cap) / self.total_cap
+            self.init_soc = float(rng.uniform(self.min_soc, self.max_soc))
 
     def reset(self, rng: Optional[Generator] = None, options=None):
         """
@@ -235,11 +263,17 @@ class BESS:
         self.energy_flows = []
         self.degr_costs = []
 
-        # Get tracking state from env
-        self.tracking = options['tracking']
+        # Reset options are optional. A full reset redraws random initial SOC.
+        if options is None:
+            options = {}
+        elif options == 'full':  # backward-compatible legacy form
+            options = {'full': True}
+        else:
+            options = dict(options)
+        self.tracking = options.get('tracking', self.tracking)
+        full_reset = bool(options.get('full', False))
 
-        # Initialize state if not done before or if full reset desired for random initialization
-        if self.init_soc is None or (options == 'full' and self.init_strategy == 'random'):
+        if self.init_soc is None or (full_reset and self.init_strategy == 'random'):
             self._init_state(rng=rng)
 
         self.soc = self.init_soc
@@ -325,28 +359,8 @@ class DODDegradingBESS(BESS):
         self.add_cal_age = degradation['add_cal_age']
         self.battery_life = degradation['battery_life']
 
-    def step(self, action: float, avail_power: float) -> Tuple[float, float]:
-        """
-        Conducts one step with the storage.
-
-        :param action: A float that represents the range(-1,1) used to charge or discharge the storage, negative sign
-        for charge.
-        :param avail_power: A float that represents the max. power available for charging (MW).
-        :return: A tuple of two floats that represent the energy flow and the degradation cost.
-        """
-        assert avail_power >= 0, "Available power must be non-negative!"
-        assert -1 <= action <= 1, f"Action out of bounds [-1, 1]. Action passed: {action}"
-
-        soc_old = self.soc
-        energy_flow = self._soc_change(action, avail_power)
-        degr_cost = self._get_degr_cost(self.soc, soc_old)
-
-        if self.tracking:
-            self._tracking(energy_flow, degr_cost)
-
-        self.count += 1
-
-        return energy_flow, degr_cost
+    def _degradation_cost_for_transition(self, next_soc: float, previous_soc: float) -> float:
+        return float(self._get_degr_cost(next_soc, previous_soc))
 
     def _get_degr_cost(self, soc: float, soc_old: float) -> float:
         """
